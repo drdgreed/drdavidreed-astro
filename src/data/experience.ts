@@ -3,7 +3,7 @@
  * Cushman & Wakefield role (Aug 2026, from LinkedIn).
  * Sorted by startDate descending; render order matches the resume.
  *
- * Two roles were concurrent with Interview Kickstart:
+ * Two roles were concurrent with Dexity (formerly Interview Kickstart):
  *   - Stealth GenAI Startup (Oct 2023 – Jan 2025, ended)
  *   - Deep Advisors (Jan 2018 – Present, ongoing advisory)
  * Both are kept in the timeline so the full record is visible.
@@ -43,13 +43,13 @@ export const experiences: Experience[] = [
   },
   {
     id: 'ik',
-    company: 'Interview Kickstart',
+    company: 'Dexity (formerly Interview Kickstart)',
     title: 'Head of AI/ML & Agentic Delivery',
     startDate: '2024-06-01',
-    endDate: '2026-07-31',
+    endDate: '2026-05-31',
     isCurrent: false,
     bulletPoints: [
-      'Designed, coded, and shipped a production agentic AI evaluation system from scratch (FastAPI + AssemblyAI + Claude + structured-rubric LLM scoring). Processes 100+ live coaching sessions weekly; drove 22% instructor performance lift and 4.71/5.0 NPS across 400+ MAANG-level instructors.',
+      'Designed, coded, and shipped a production agentic AI evaluation system from scratch (FastAPI + AssemblyAI + Claude + structured-rubric LLM scoring). Processes 100+ live coaching sessions weekly; drove 22% instructor performance lift and 4.71/5.0 NPS across 500+ MAANG-level instructors.',
       'Lead cross-functional delivery team including FAANG subject-matter expert working groups in agentic AI; coordinate architecture reviews, evaluation standards, and curriculum roadmap.',
       'Built a DeepEval-based LLM evaluation suite with instructor-sourced golden test cases, LLM-as-judge scoring, and production quality gates — directly addressing the "ships but can\'t measure" failure mode.',
       'Deployed Open Brain (OB1), a production Model Context Protocol (MCP) knowledge-base server on Supabase: integrates Claude with Drive, Gmail, Calendar, and a seven-category knowledge schema. Working MCP implementation predating broad enterprise adoption.',

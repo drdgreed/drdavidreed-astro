@@ -20,11 +20,11 @@ export const profile = {
   /** Quick-fact bullets for the bio block. */
   highlights: [
     'Senior Director, Data Science & AI, Cushman & Wakefield (Aug 2026 – Present)',
-    'Head of AI/ML & Agentic Delivery, Interview Kickstart (Jun 2024 – Jul 2026)',
+    'Head of AI/ML & Agentic Delivery, Dexity, formerly Interview Kickstart (Jun 2024 – May 2026)',
     'Ex-Principal TPM-AI, Microsoft ($7M AI program portfolio)',
     'Former HP Master Technologist (IC-track Principal/Distinguished Engineer)',
     'Sole inventor, US Patent 6,850,988 (Amazon recommendation engine predecessor)',
-    'Co-inventor, US Patent 6,839,229',
+    'Sole inventor, US Patent 6,839,229',
     '$70M cross-functional program at Trilogy/2U across six R1 universities',
     'Led 71-person distributed GenAI program at Omdena across 16 time zones',
     'PhD Computer Science (Sunderland, 2006); MBA (Heriot-Watt, 2000)',
