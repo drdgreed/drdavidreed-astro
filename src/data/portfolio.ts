@@ -4,6 +4,7 @@
  */
 
 export type PortfolioCategory =
+  | 'independent'
   | 'github'
   | 'whitepaper'
   | 'research'
@@ -26,6 +27,18 @@ export interface PortfolioItem {
 }
 
 export const portfolioItems: PortfolioItem[] = [
+  {
+    id: 'independent-intent-model',
+    title: '© Intent Model: Business Rules AI Can Propose but Never Approve',
+    description:
+      'Built so an AI agent can propose changes to a firm\'s business rules without ever being the one that decides they are correct. Rules live as versioned, machine-checkable models in Git, a deterministic validator rather than the model rules on every change, and a human approves every promotion. 21 deliberately planted defects — six of them attempts to forge a passing result or smuggle a rule past the checker — must each be caught on every test run. Independent prototype on synthetic commercial-real-estate lease data; not in production.',
+    fullDescription:
+      'Intent Model is a "model first, then generate" prototype built on one rule: the LLM proposes; mechanisms decide. Business intent is captured as PlantUML class diagrams plus OCL constraints, stored as text in Git, so every rule has a version, an author and a diff. The first slice models commercial-real-estate lease approval with seven business rules, such as approver authority limits and a ten-year cap on sub-investment-grade leases. A deterministic validator runs the USE OCL engine in a pinned, checksum-verified container; a manifest catches drift between loosely coupled diagrams; and positive and negative example snapshots prove each rule both passes and fails when it should. A seeded-defect suite plants 21 deliberate defects across 12 defect classes, including six attempts to forge a passing result or smuggle a rule past the checker, and the build fails unless each one is reported exactly. A local MCP server exposes four tools to an agent: read the model, read the manifest, check drift, and validate an exact commit. Validation results can be bound to an immutable Git commit as a content-hashed receipt, so "this passed" always names exactly what passed. A private proposal engine builds reviewable candidate commits, but the agent-facing proposal tool stays disabled until host isolation and named governance approvals are in place. Nothing here is in production use. This public showcase runs on synthetic data, omits the private specification set it is governed by, and omits the multi-gigabyte review evidence archive kept in the original repository.',
+    category: 'independent',
+    tags: ['Python', 'MCP', 'OCL', 'PlantUML', 'Agentic AI', 'AI Governance'],
+    link: 'https://github.com/drdgreed/intent-model-showcase',
+    metrics: 'AI Proposes · Validator Decides · Human Approves',
+  },
   {
     id: 'github-1',
     title: '© PACCA: Healthcare Prior Authorization AI Platform',
