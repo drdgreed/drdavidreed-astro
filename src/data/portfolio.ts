@@ -40,6 +40,18 @@ export const portfolioItems: PortfolioItem[] = [
     metrics: 'AI Proposes · Validator Decides · Human Approves',
   },
   {
+    id: 'independent-skill-analyzer',
+    title: '© Skill Analyzer: Quality Control for the AI Skills Your People Write',
+    description:
+      'Once staff start writing their own Claude skills, someone has to answer three questions about each one: does it work, what does it cost, and did the latest fix make it worse? Skill Analyzer scores a skill against a source-cited review rubric, measures it in real test runs, ranks fixes, drafts only the ones a person picks, and accepts a revision only when statistical tests detect no regression. It recommends a cheaper model only when quality holds and the run costs at least 10% less. A person approves every change; the tool never edits the original skill.',
+    fullDescription:
+      'Skill Analyzer is a command-line quality pipeline for Claude Agent Skills. It ingests a skill, characterizes what it does, and scores it against a skill-review rubric whose every item cites its primary source. Mechanical checks are free; judgment items are scored by a model that must quote the skill, a script drops any score whose quote cannot be found, and model scores stay advisory until a person confirms them. Only measured evidence can earn top marks. It then measures the skill in real test runs under a spend cap, separating capability checks (what the skill is for) from invariants (rules it must never break), so a pass rate on easy invariants cannot inflate the headline. Recommendations are ranked by the rubric\'s own formula, and nothing is rewritten unless a person selects it. A drafted revision is run side by side with the original and accepted only if a stratified permutation test and Holm-corrected Fisher tests detect no regression; the result is reported as "no regression detected in N runs", never "proven equivalent". A model-tier sweep recommends a cheaper model only when it holds quality and costs at least 10% less per run. A catalog of 24 hidden-instruction techniques, drawn from OWASP and published prompt-injection research, can be added as harmless canary tests. Every run also produces a plain-language check-up for the skill\'s non-technical author. Limits are stated, not hidden: the rubric\'s bands are its author\'s judgment (triage, not measurement), and the hardened container boundary has not yet been proven on a target machine. In the private repository its ingestion checks also ran against 13 real workplace skills; this public copy omits them and runs its test suite on 10 invented skills.',
+    category: 'independent',
+    tags: ['Python', 'Claude Code', 'Agent Skills', 'Evaluation', 'Statistics', 'AI Governance'],
+    link: 'https://github.com/drdgreed/skill-analyzer-showcase',
+    metrics: 'Score · Measure · Verify · Human Approves',
+  },
+  {
     id: 'github-1',
     title: '© PACCA: Healthcare Prior Authorization AI Platform',
     description:
