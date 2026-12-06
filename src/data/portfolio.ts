@@ -52,6 +52,18 @@ export const portfolioItems: PortfolioItem[] = [
     metrics: 'Score · Measure · Verify · Human Approves',
   },
   {
+    id: 'independent-governance-frameworks',
+    title: '© Agentic Governance Frameworks, Published Through Their Own Gate',
+    description:
+      'Two governance frameworks for agentic AI, CRISP-AG (what an agent may do, and who approves it) and the Specification-Driven Design method (how to write a specification that actually constrains what gets built), in brand-neutral public editions of a larger private specification set. Publishing them is held to the frameworks\' own rule, that only a mechanism able to refuse may guard an irreversible step: a publication gate with 11 rule classes refuses any file carrying identifying content or a citation a reader cannot follow, and CI runs it on every change.',
+    fullDescription:
+      'This repository holds the public editions of two frameworks for governing agentic AI systems, about 29,000 words together. CRISP-AG classifies agents by consequence and assigns every action an approval position, so "may this agent do that, and who signs off" has a written answer. The Specification-Driven Design method covers how to write a specification that constrains what gets built, including the regulatory frame as a specification input and evaluation that means something. Both rest on one rule: a mechanism enforces when it can refuse, and a guiding mechanism such as prompt text must never be the only thing between a hazard and an outcome. The repository applies that rule to its own publishing. Judging by eye that a document is safe to release is a guiding mechanism, and publication cannot be undone, so a publication gate with 11 rule classes refuses identifying content such as organization, system or role names, document markings, reviewer notes, and requirement identifiers that point into unpublished companion documents. A second check fails any numeric citation that does not resolve to a bibliography entry; all 73 citations in the two editions resolve. CI runs both on every change, and the tests plant content the gate must refuse, proving each rule can fail. These are public editions of a larger private specification set that is not included, and in this copy the gate\'s identifying-content lists are placeholders, while the real lists are kept privately. The same frameworks appear in the white-paper series above.',
+    category: 'independent',
+    tags: ['AI Governance', 'Specification-Driven Design', 'Agentic AI', 'Python', 'CI'],
+    link: 'https://github.com/drdgreed/agentic-governance-frameworks',
+    metrics: '2 Frameworks · 11-Rule Publication Gate · 73 Citations Resolve',
+  },
+  {
     id: 'github-1',
     title: '© PACCA: Healthcare Prior Authorization AI Platform',
     description:
