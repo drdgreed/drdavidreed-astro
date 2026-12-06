@@ -24,7 +24,7 @@ readTime: 140
 
 Agentic systems — systems in which large language models take actions, exchange messages, and make or shape decisions — fail differently from conventional software. The component that does the work is probabilistic, it drifts behind stable-looking vendor interfaces, and agents compose into failures that no single-agent test reveals. Prose instructions to a model are not controls, and a specification that cannot refuse anything has not specified anything.
 
-This paper presents a specification-driven design method aimed at the spec-anchored tier: the specification is written before the build and connected to gates that refuse non-conforming behavior. It specifies in four layers — intent, agent behavioral contracts, orchestration protocol invariants, and compliance and governance — plus a generated traceability layer, and it classifies every mechanism as enforcing (it can refuse) or guiding (it can only influence), including how each one fails. Eleven principles follow, among them binding contracts to observable properties rather than vendor parameters, treating confidence as a measured quantity, and pinning the model, the prompt and the binding. The method is applied in full to an illustrative Lease Administration Agent Set: six agents, a deterministic orchestrator, a calibrated estimator and 222 requirements, 86% of them assigned to mechanisms that can refuse — a specified share, not yet a demonstrated one. A playbook maps the specification onto Databricks and Claude Code and closes with checklists and a twelve-month adoption path.
+This paper presents a specification-driven design method aimed at the spec-anchored tier: the specification is written before the build and connected to gates that refuse non-conforming behavior. It specifies in four layers — intent, agent behavioral contracts, orchestration protocol invariants, and compliance and governance — plus a generated traceability layer, and it classifies every mechanism as enforcing (it can refuse) or guiding (it can only influence), including how each one fails. Eleven principles follow, among them binding contracts to observable properties rather than vendor parameters, treating confidence as a measured quantity, and pinning the model, the prompt and the binding. The method is applied in full to an illustrative Lease Agent Set: six agents, a deterministic orchestrator, a calibrated estimator and 222 requirements, 86% of them assigned to mechanisms that can refuse — a specified share, not yet a demonstrated one. A playbook maps the specification onto Databricks and Claude Code and closes with checklists and a twelve-month adoption path.
 
 **Keywords:** agentic AI; specification-driven design; behavioral contracts; protocol invariants; enforce versus guide; AI governance; LLM evaluation; calibration; Claude Code; Databricks
 
@@ -49,7 +49,7 @@ This paper presents a specification-driven design method aimed at the spec-ancho
   - [A5. The operational lifecycle and its gates](#a5-the-operational-lifecycle-and-its-gates)
   - [A6. The regulatory frame as a specification input](#a6-the-regulatory-frame-as-a-specification-input)
   - [A7. Evaluation science: golden sets, calibration, judges, drift](#a7-evaluation-science-golden-sets-calibration-judges-drift)
-- [3. Part B — Illustrative worked example: the Lease Administration Agent Set (LAAS)](#3-part-b--illustrative-worked-example-the-lease-administration-agent-set-laas)
+- [3. Part B — Illustrative worked example: the Lease Agent Set (LAS)](#3-part-b--illustrative-worked-example-the-lease-agent-set-las)
   - [B1. Intent and stakeholder specification](#b1-intent-and-stakeholder-specification)
   - [B2. Agent behavioral contracts](#b2-agent-behavioral-contracts)
   - [B3. Orchestration protocol invariants](#b3-orchestration-protocol-invariants)
@@ -96,7 +96,7 @@ Scoring is excluded because it would at once make the system EU high-risk, turn 
 
 ### 1.5 Scope and audience
 
-This paper does three things, in three parts. **Part A** (§2) sets out a method for specifying agentic AI systems — systems in which large language models take actions, exchange messages, and make or shape decisions — so that the specification constrains what gets built rather than describing it after the fact. **Part B** (§3) applies the method in full to an illustrative system that a commercial real estate services organization would plausibly build first: the Lease Administration Agent Set (LAAS), a set of agents that abstracts leases, tracks critical dates, and audits lease data for occupier clients. The system is hypothetical, but it is specified to the depth a build team would need, not merely sketched. **Part C** (§4) is the playbook: the reference architecture on Databricks and Claude, the Claude Code artifacts that turn the specification into enforced behavior, checklists, short explainers, and a twelve-month path for any organization adopting the method.
+This paper does three things, in three parts. **Part A** (§2) sets out a method for specifying agentic AI systems — systems in which large language models take actions, exchange messages, and make or shape decisions — so that the specification constrains what gets built rather than describing it after the fact. **Part B** (§3) applies the method in full to an illustrative system that a commercial real estate services organization would plausibly build first: the Lease Agent Set (LAS), a set of agents that abstracts leases, tracks critical dates, and audits lease data for occupier clients. The system is hypothetical, but it is specified to the depth a build team would need, not merely sketched. **Part C** (§4) is the playbook: the reference architecture on Databricks and Claude, the Claude Code artifacts that turn the specification into enforced behavior, checklists, short explainers, and a twelve-month path for any organization adopting the method.
 
 The paper is written for three readers at once: the engineering leads who will build the first agent set, the service-line and operations leaders who own the work the agents touch, and the risk, compliance, and audit functions that will be asked whether any of it is safe. Where those readers need different depth, the paper says which section is for whom.
 
@@ -244,7 +244,7 @@ Each principle is stated, justified, shown in the lease-administration example s
 
 > **Rule.** All inter-component messages shall be typed models validated at the boundary, and model outputs shall be produced under structured-output schema enforcement; a schema violation, or a `stop_reason` other than `end_turn` (refusal, `max_tokens`) on a schema-constrained call, is a termination condition for that invocation, not a retry.
 
-**Why.** Types are the enforcing mechanism that costs nothing at runtime and catches an entire class of failures — including unauthorized values — before they propagate. Structured outputs at generation time are now generally available (GA) on the Anthropic API and on Databricks model serving [36], [38], and Pydantic validators can make an unauthorized state literally unconstructible. On the Claude API, structured outputs left beta on 29 January 2026 (`output_config.format`; strict tool use); on Databricks model serving, they are GA with Claude-specific limits [36], [38]. Three things the grammar does not guarantee must be handled by the boundary validator: enum and const values are compared case-insensitively or normalized; numeric and length bounds are enforced by the validator because the API strips them from the schema; and a refusal or truncation is detected from `stop_reason`, not inferred from a parse failure. The API's citations feature cannot be combined with structured outputs — LAAS uses its own `quoted_text` citation field, which is unaffected.
+**Why.** Types are the enforcing mechanism that costs nothing at runtime and catches an entire class of failures — including unauthorized values — before they propagate. Structured outputs at generation time are now generally available (GA) on the Anthropic API and on Databricks model serving [36], [38], and Pydantic validators can make an unauthorized state literally unconstructible. On the Claude API, structured outputs left beta on 29 January 2026 (`output_config.format`; strict tool use); on Databricks model serving, they are GA with Claude-specific limits [36], [38]. Three things the grammar does not guarantee must be handled by the boundary validator: enum and const values are compared case-insensitively or normalized; numeric and length bounds are enforced by the validator because the API strips them from the schema; and a refusal or truncation is detected from `stop_reason`, not inferred from a parse failure. The API's citations feature cannot be combined with structured outputs — LAS uses its own `quoted_text` citation field, which is unaffected.
 
 **In the lease-administration example.** The AbstractField model requires a source citation (document, page, clause) for every value; the ReleaseDecision model's validator rejects any release without a human reviewer identifier. An agent cannot construct a released abstract.
 
@@ -296,7 +296,7 @@ Each principle is stated, justified, shown in the lease-administration example s
 
 **Why.** Hand-maintained matrices drift and flatter. In one agentic specification reviewed while developing this method, the matrix stated that every requirement lacking a test was flagged as a gap, and flagged none — 47% of its identifiers had no row at all. A generated matrix cannot hide such a gap, and it is the artifact a build team, a reviewer, and an auditor can all act on.
 
-**In the lease-administration example.** Part B5 is generated from `laas_requirements.csv`. It reports, per layer, how many requirements are enforced by a deterministic gate, a type, a permission, a protocol rule, a test, a monitor, or prompt text only — and lists the prompt-only ones by name. Each row also carries `control_state`. Until code exists, every row is *specified*; a row becomes *implemented* when the named test, rule or job exists in the repository, and *demonstrated* when a recorded run shows the mechanism refusing — including, for hooks and sandboxes, in their timeout and unavailable conditions. The enforcing share is reported twice: by mechanism class, and restricted to demonstrated rows.
+**In the lease-administration example.** Part B5 is generated from `las_requirements.csv`. It reports, per layer, how many requirements are enforced by a deterministic gate, a type, a permission, a protocol rule, a test, a monitor, or prompt text only — and lists the prompt-only ones by name. Each row also carries `control_state`. Until code exists, every row is *specified*; a row becomes *implemented* when the named test, rule or job exists in the repository, and *demonstrated* when a recorded run shows the mechanism refusing — including, for hooks and sandboxes, in their timeout and unavailable conditions. The enforcing share is reported twice: by mechanism class, and restricted to demonstrated rows.
 
 **Anti-pattern.** A traceability table with a "Verification" column that is filled in by hand and never re-derived.
 
@@ -411,7 +411,7 @@ Infrastructure is part of the configuration. The evaluation run record pins the 
 
 > **A note on evidence quality throughout.** Rath's Agent Stability Index is cited for its structure, not its magnitudes — its validation is simulation-based [7]. The 2026 spec-driven-development studies are small, high-variance, and in some cases pre-registered without results yet [14], [15]. The independent contract-extraction benchmarks are the strongest evidence in this paper, and they are not lease-specific [24]–[27]. The method is designed so that the organization replaces these priors with its own measurements within the first two quarters of operation.
 
-## 3. Part B — Illustrative worked example: the Lease Administration Agent Set (LAAS)
+## 3. Part B — Illustrative worked example: the Lease Agent Set (LAS)
 
 Part B is a complete specification, written to the method in Part A, for the agent set a commercial real estate services organization would most plausibly build first. It is an illustrative worked example, not a description of a deployed system, but it is written to be handed to a build team. Readers who want the method only can skim B1 and B5; readers who want to see every layer instantiated should read it in order. Names, thresholds, and platform choices are proposals for the adopting organization to confirm against its own data and operating practice.
 
@@ -427,13 +427,13 @@ Independent benchmarks put the exact-match accuracy of frontier language models 
 
 #### B1.2 System purpose and safety property
 
-LAAS ingests lease documents and their amendments for occupier clients, produces abstracts with field-level source citations, derives critical dates and notice windows with their derivations, reconciles abstracted data against the lease system of record and client feeds, and proposes amendments to client-specific abstraction playbooks from reviewer corrections. Every released output carries a human of record. No agent communicates outside the system, exercises or waives any right, opines on value, or scores a natural person.
+LAS ingests lease documents and their amendments for occupier clients, produces abstracts with field-level source citations, derives critical dates and notice windows with their derivations, reconciles abstracted data against the lease system of record and client feeds, and proposes amendments to client-specific abstraction playbooks from reviewer corrections. Every released output carries a human of record. No agent communicates outside the system, exercises or waives any right, opines on value, or scores a natural person.
 
 The safety property is: *lease-administrator time shall move from transcription to judgment without reducing the quality of judgment on the fields that carry financial or contractual consequence.* Every design decision in this specification flows from that property.
 
 #### B1.3 Scope
 
-**In scope.** LAAS covers seven activities:
+**In scope.** LAS covers seven activities:
 
 - Ingestion and classification of lease families (base lease, amendments, side letters, estoppels, commencement letters) in English, with a certified-translation path for other languages
 - Field-level abstraction with source citations, field tiering by consequence, and explicit abstention on missing or ambiguous clauses
@@ -443,7 +443,7 @@ The safety property is: *lease-administrator time shall move from transcription 
 - Client-specific interpretation precedents (institutional memory) and governed playbook evolution
 - Audit trail, evaluation, calibration, drift detection, and change control as specified in B4
 
-**Out of scope (by design, not deferral).** LAAS excludes any counterparty or client-facing communication; exercise, waiver, or notice on any option or right; opinions of value or rent benchmarking presented as advice; natural-person creditworthiness or tenant/guarantor screening; edits to source documents or to the lease system of record; CAM reconciliation calculation (see vignette B6.1 for the pattern); and valuation support (see B6.2).
+**Out of scope (by design, not deferral).** LAS excludes any counterparty or client-facing communication; exercise, waiver, or notice on any option or right; opinions of value or rent benchmarking presented as advice; natural-person creditworthiness or tenant/guarantor screening; edits to source documents or to the lease system of record; CAM reconciliation calculation (see vignette B6.1 for the pattern); and valuation support (see B6.2).
 
 #### B1.4 Regulatory and professional frame
 
@@ -451,7 +451,7 @@ The frame is the worksheet in Part A6. Its consequences for this system are a hu
 
 #### B1.5 Stakeholders
 
-| Stakeholder | Role in LAAS | Primary interaction | Quality attribute priority |
+| Stakeholder | Role in LAS | Primary interaction | Quality attribute priority |
 |---|---|---|---|
 | **Lease Administrator** | Reviews Tier B fields routed to the queue; resolves preflight holds; may CONFIRM or CORRECT fields | Review workspace (Databricks App); queue | Clear citations; short queue; no re-keying |
 | **Senior Lease Analyst** | Verifies every Tier A field; is the human of record who RELEASES an abstract; records interpretation precedents | Review workspace; release action | Complete evidence; amendment chain visibility; no anchoring on model output |
@@ -498,7 +498,7 @@ The journeys are hypothetical: Client A is an illustrative occupier client, and 
 
 1. A renewal option for Client A requires notice between 12 and 9 months before expiration. CriticalDateAgent derived `notice_window_start` and `notice_deadline` at release.
 2. A scheduled job (not an agent) raises the item into the account lead's queue at window start, with the derivation and the citations.
-3. The account lead communicates with the client. LAAS records nothing about the client's decision except what a human enters; no agent has any capability to send notice or communicate externally (C-HARD-02, C-HARD-03).
+3. The account lead communicates with the client. LAS records nothing about the client's decision except what a human enters; no agent has any capability to send notice or communicate externally (C-HARD-02, C-HARD-03).
 
 **Success.** The system surfaced the date and the evidence; the licensed human acted.
 
@@ -576,11 +576,11 @@ The journeys are hypothetical: Client A is an illustrative occupier client, and 
 
 **A-01:** Client abstraction playbooks (field definitions, preferences, exceptions) exist or will be written per client before that client's documents are processed; where none exists, the business line's global playbook applies and is recorded as such.
 
-**A-02:** The lease system of record and client feeds expose read access for reconciliation and a staging interface for promoted abstracts; LAAS does not write directly to either.
+**A-02:** The lease system of record and client feeds expose read access for reconciliation and a staging interface for promoted abstracts; LAS does not write directly to either.
 
 **A-03:** The pinned model identifiers are available through Databricks FMAPI in the Databricks Geo where the client's data resides; where a model is not available in-Geo, the document is HELD or routed to a named in-Geo substitute at the same tier (see DP-05).
 
-**A-04:** Certified-translation paths exist per language and client; LAAS does not translate.
+**A-04:** Certified-translation paths exist per language and client; LAS does not translate.
 
 #### B1.9 Threat model
 
@@ -612,7 +612,7 @@ A lease is authored by a counterparty's lawyer and arrives as a PDF that may hav
 
 ### B2. Agent behavioral contracts
 
-LAAS has six agents and one deterministic orchestrator. A seventh component, the calibrated estimator, is not an agent — it is a supervised classifier over extraction outputs and embeddings — but it has a contract because routing depends on it. Contracts follow the framework in Part A3. Clauses marked *[prompt-only]* have no enforcing mechanism other than instruction text and are paired with a backstop named in the clause.
+LAS has six agents and one deterministic orchestrator. A seventh component, the calibrated estimator, is not an agent — it is a supervised classifier over extraction outputs and embeddings — but it has a contract because routing depends on it. Contracts follow the framework in Part A3. Clauses marked *[prompt-only]* have no enforcing mechanism other than instruction text and are paired with a backstop named in the clause.
 
 Each agent's header block also carries two fields. **`model_tier`:** the declared tier per VCS §4 (VC-02). The default is the smallest tier that passes the S2 suite for this agent's task class, and the tier resolves to a pinned identifier, successor and binding in configuration (CHG-01, CHG-05). **`escalation_predicate`:** the deterministic condition under which the orchestrator re-runs this agent's step at the next tier (for example, OCR_CONFLICT on a page carrying a Tier A field, amendment-chain depth above the configured limit, or VERIFIER_REJECTED on a Tier A field). Escalation is decided by the orchestrator, never by the agent; each escalation call counts against the RES-\*-02 call bounds and COMPOSE-04's ceiling and is recorded in the audit store with the predicate that fired.
 
@@ -1038,7 +1038,7 @@ Each role is assigned exactly the capabilities the specification grants it. Scop
 | **Orchestrator** | Yes | State, audit | No | No | No | No | No |
 | **Lease Administrator (human)** | Yes | ReviewDecisions (Tier B/C) | No | No | No | No | No |
 | **Senior Lease Analyst (human of record)** | Yes | ReviewDecisions (all tiers) | Promote released abstract | No | No | **Yes** | **Yes** (records client-instructed status) |
-| **Account lead (human)** | Yes | Proposal decisions | No | **Yes** (approved proposal) | **Yes** (outside LAAS) | No | No |
+| **Account lead (human)** | Yes | Proposal decisions | No | **Yes** (approved proposal) | **Yes** (outside LAS) | No | No |
 | **Compliance Officer (human)** | Yes | Hold resolutions | No | No | No | No | No |
 
 **SCOPE-INV-01:** No agent principal holds a Unity Catalog privilege other than SELECT on its inputs and INSERT on its staging table; UPDATE and DELETE are granted to no principal on any staging or audit table.
@@ -1227,7 +1227,7 @@ Preflight checks are pure functions over the document and its metadata. They run
 
 #### B4.1 Audit controls (system of record)
 
-The audit store is an append-only Delta table owned by LAAS, not a platform log. It is the evidence base for the SOC 1 description and for any client auditor's testing under the FY2026 PCAOB amendments [21], [22].
+The audit store is an append-only Delta table owned by LAS, not a platform log. It is the evidence base for the SOC 1 description and for any client auditor's testing under the FY2026 PCAOB amendments [21], [22].
 
 **AUDIT-01 (Pre-write):** `document_received` is committed before any processing, so a crash between receipt and processing still proves receipt.
 
@@ -1293,7 +1293,7 @@ The gates below depend on measured quantities. Twenty cases cannot support an 80
 
 **EVAL-09 (Noise band):** The pinned configuration — model identifier, prompt version, binding tuple, golden hash and pinned infrastructure — is re-run at least three times; the spread of every gated metric is recorded with the baseline; a change-gate comparison whose paired difference lies within the band is reported as "no evidence of change". The run record pins runner class, CPU/memory floor and kill ceiling, and per-call timeouts.
 
-**EVAL-10 (Adaptive injection variant):** In addition to the ≥ 10 static injection cases (EVAL-05), the injection suite runs an automated adaptive attacker against the deployed defense, in the form specified in SEC §5 (SEC-14), and reports static attack success, adaptive attack success and task utility for the defended and undefended configurations. The suite is run on the precisely specified LAAS pipeline and on an action-open variant of the same tasks, and the delta is reported. A non-zero adaptive success against the undefended configuration is expected and is not a gate failure; the gate applies to the defended configuration.
+**EVAL-10 (Adaptive injection variant):** In addition to the ≥ 10 static injection cases (EVAL-05), the injection suite runs an automated adaptive attacker against the deployed defense, in the form specified in SEC §5 (SEC-14), and reports static attack success, adaptive attack success and task utility for the defended and undefended configurations. The suite is run on the precisely specified LAS pipeline and on an action-open variant of the same tasks, and the delta is reported. A non-zero adaptive success against the undefended configuration is expected and is not a gate failure; the gate applies to the defended configuration.
 
 #### B4.5 Runtime governance controls
 
@@ -1317,9 +1317,9 @@ The gates below depend on measured quantities. Twenty cases cannot support an 80
 
 **DP-03 (Article 50 disclosure):** Any conversational surface where a reviewer or client interacts with an agent displays the AI-interaction notice; deliverables record AI involvement in their metadata (EU AI Act Art. 50(1), applicable from 2 August 2026) [16].
 
-**DP-04 (Vendor due diligence):** The record of model-provider terms is the data-protection block of the VSP per VCS §4 (VC-03), with terms per VC-07, in line with EDPB Opinions 22/2024 and 28/2024 [17]. Every open item has an owner and a closure date, and the block is refreshed at least annually and on any Vendor Change Register entry (VC-05). For each vendor service that LAAS depends on, the block holds the following fields:
+**DP-04 (Vendor due diligence):** The record of model-provider terms is the data-protection block of the VSP per VCS §4 (VC-03), with terms per VC-07, in line with EDPB Opinions 22/2024 and 28/2024 [17]. Every open item has an owner and a closure date, and the block is refreshed at least annually and on any Vendor Change Register entry (VC-05). For each vendor service that LAS depends on, the block holds the following fields:
 
-| Field | Content | LAAS fact as of September 2026 |
+| Field | Content | LAS fact as of September 2026 |
 |---|---|---|
 | Training-use terms and opt-out | Whether prompts or outputs may be used for training; opt-out mechanism and date | Per VSP |
 | Retention by model and tier | Default retention; model-specific requirements; trust-and-safety retention; platforms on which the terms apply | Anthropic Covered Models (Fable 5/5.1, Mythos 5/5.1): 30-day minimum; ZDR unavailable unless authorized, including on Databricks FMAPI; a tier change that alters retention class is a DP-04 change and a DPIA trigger (VC-02) |
@@ -1327,14 +1327,14 @@ The gates below depend on measured quantities. Twenty cases cannot support an 80
 | Sub-processor chain | Named sub-processors per service and channel | Per VSP; Databricks → Anthropic (Covered Models) recorded |
 | Transfer mechanism | SCCs / DPF / adequacy per flow | Per VSP |
 | Per-Geo availability | Which pinned identifiers are served in which Geo | From the FMAPI region table; read at preflight (DP-05) |
-| Cross-Geo setting | Whether the workspace cross-Geo toggle is on (US/EU compliance-profile workspaces only) | Off for LAAS client data |
+| Cross-Geo setting | Whether the workspace cross-Geo toggle is on (US/EU compliance-profile workspaces only) | Off for LAS client data |
 | Attestation dates | Date each field was last verified against the vendor page or attestation | Per VSP |
 
 Open items are tracked to closure in the VSP, not in this paper.
 
 **DP-05 (Residency and substitution):** A document is processed only by model endpoints in the Databricks Geo of the client's data. Where the pinned identifier is unavailable in-Geo and a named in-Geo substitute exists at the same tier (VC-02) whose substitution suite has passed (VC-05), the orchestrator routes to the substitute under CHG-05 and records the substitution on every affected record. Otherwise, the document is HELD with reason NO_INGEO_MODEL rather than routed cross-Geo [38]. For EU data tiers, the in-Geo substitute is a Databricks FMAPI endpoint in the Europe Geo or a regional hyperscaler endpoint; the direct Anthropic API is not an EU in-Geo option.
 
-**DP-06 (UK ADM primitives):** Where any output could constitute a significant decision about a natural person under UK GDPR Arts. 22A–22D, the four safeguards — notice, representations, human intervention, contestation — are available as reusable workflow primitives; LAAS is designed so that no such output exists (C-HARD-05).
+**DP-06 (UK ADM primitives):** Where any output could constitute a significant decision about a natural person under UK GDPR Arts. 22A–22D, the four safeguards — notice, representations, human intervention, contestation — are available as reusable workflow primitives; LAS is designed so that no such output exists (C-HARD-05).
 
 #### B4.7 Financial-reporting controls
 
@@ -1391,7 +1391,7 @@ The previous configuration remains deployable for rollback.
 
 ### B5. Traceability matrix and enforcement coverage
 
-This matrix is generated from `laas_requirements.csv`. Because the worked example precedes any code, the "verification" column names the test, job, or artifact that the build must produce. At this stage, the useful computed quantity is the *enforcement mechanism class* of every requirement: the kind of mechanism that will refuse non-conforming behavior once built. The build's first coverage report replaces the verification column with pass/fail results against the same identifiers. Rows marked "assigned at build" have no test or job name yet; the build assigns one when it implements the mechanism.
+This matrix is generated from `las_requirements.csv`. Because the worked example precedes any code, the "verification" column names the test, job, or artifact that the build must produce. At this stage, the useful computed quantity is the *enforcement mechanism class* of every requirement: the kind of mechanism that will refuse non-conforming behavior once built. The build's first coverage report replaces the verification column with pass/fail results against the same identifiers. Rows marked "assigned at build" have no test or job name yet; the build assigns one when it implements the mechanism.
 
 #### Coverage by enforcement mechanism
 
@@ -1675,7 +1675,7 @@ The consequence for the specification is that the language model's role is confi
 
 Here the design answer is set not by policy but by professional standards. USPAP Advisory Opinion 41 (adopted 23 April 2026), which adds no new USPAP requirements, frames the appraiser's use of technology as evaluating the tool, evaluating the data, performing independent analysis, and assessing the credibility of any technology-assisted output; RICS's "Responsible use of AI in surveying practice" (mandatory from 9 March 2026) requires a written decision on the reliability of outputs with a material impact, made by or under the supervision of an appropriately qualified, named surveyor; and an opinion of value delivered by a licensee is that licensee's appraisal regardless of how it was produced [23]. Licensing law adds that unlicensed persons — and, by extension, unattended software — may not give price opinions to clients for compensation.
 
-The agent set's terminal state is therefore the professional's own analysis, not their approval. Agents assemble comparables, normalize rent rolls, abstract the subject's leases (using LAAS), retrieve market data with provenance, and draft the sections of a report that describe inputs. They do not produce, suggest, or display a value conclusion. The named professional performs and records their own analysis; the report discloses the tools used; the terms of engagement disclose AI involvement; and no figure ever leaves an agent channel.
+The agent set's terminal state is therefore the professional's own analysis, not their approval. Agents assemble comparables, normalize rent rolls, abstract the subject's leases (using LAS), retrieve market data with provenance, and draft the sections of a report that describe inputs. They do not produce, suggest, or display a value conclusion. The named professional performs and records their own analysis; the report discloses the tools used; the terms of engagement disclose AI involvement; and no figure ever leaves an agent channel.
 
 **VAL-01:** No agent output shall contain a value conclusion, a value range, or a capitalization or discount rate presented as a conclusion (schema-enforced: no such fields exist in any agent-writable type).
 
@@ -1699,7 +1699,7 @@ The table uses current product names, several of which changed in 2026. Unity Ga
 
 #### C1.1 Component map
 
-| LAAS component | Databricks / Anthropic realization | Status |
+| LAS component | Databricks / Anthropic realization | Status |
 |---|---|---|
 | **Document store and versions** | Unity Catalog volumes for PDFs; Delta table `lease_documents` with content hash, `version_of`, client partition, ABAC row filters | GA |
 | **Preflight (B3.4)** | Deterministic Python in the orchestrator job; OCR quality from the OCR service metadata; language detector; injection and screening pattern sets versioned in UC; watch-list via a UC function over the sanctions table | Build |
@@ -1746,7 +1746,7 @@ Put plainly, identity and role scopes are nearly complete out of the box, while 
 
 FMAPI is a Databricks Designated Service governed by Databricks Geos; content is processed in-Geo by default, and the cross-Geo toggle is on only for US/EU compliance-profile workspaces. Model availability differs by Geo (at the time of writing, Claude Opus 4.1 and Claude Sonnet 5 are US-only, and other Claude models are available in the EU and US), so DP-05 holds documents rather than routing them across Geos, and the pinned identifier per Geo is a configuration item [38]. AI Search and Agent Bricks are not in every EU/APAC region (not in Paris or Jakarta); check the feature-region table for each deployment.
 
-Two platform questions are settled. The Anthropic citations feature cannot be combined with structured outputs (400), so LAAS relies on its own `quoted_text` citation field and the deterministic verifier on every binding. For Anthropic Covered Models on FMAPI, prompts and responses "are retained for 30 days for trust and safety purposes" and "Anthropic is a limited subprocessor for this safety retention purpose" — so, at a minimum, safety-retained data reaches Anthropic, and the DP-04 sub-processor chain records it [38].
+Two platform questions are settled. The Anthropic citations feature cannot be combined with structured outputs (400), so LAS relies on its own `quoted_text` citation field and the deterministic verifier on every binding. For Anthropic Covered Models on FMAPI, prompts and responses "are retained for 30 days for trust and safety purposes" and "Anthropic is a limited subprocessor for this safety retention purpose" — so, at a minimum, safety-retained data reaches Anthropic, and the DP-04 sub-processor chain records it [38].
 
 The residual questions are tracked, with owners and closure dates, in the Databricks and Anthropic VSPs (VCS VC-03), not in this paper: retention and relay for non-Covered models on FMAPI; whether prompt caching and batch survive the Anthropic-Messages passthrough; the retention and tamper-evidence guarantees of `system.access.audit`; and the Azure and GCP region matrices, if either is in scope. The Geo point stands: model availability differs by Geo, DP-05 routes to an in-Geo substitute at the same tier or holds, and the pinned identifier per Geo is part of the binding (Principle 11).
 
@@ -1759,14 +1759,14 @@ The build itself is an agentic activity, and the method applies to it. The speci
 The constitution is short and curated, and it points to the specification rather than reproducing it. Thoughtworks' Radar put "agent instruction bloat" in Caution for a reason [13]; the file below is under 60 lines and imports the rest. The evidence is specific: instructions in context files are followed; repository overviews are not [14]. The file therefore contains rules and imports of rules; it does not import an architecture overview or the specification text. The import `@spec/rules_index.md` is a generated list of REQ-IDs and one-line rules; the human-readable index stays in `spec/` and is not imported.
 
 ```markdown
-# LAAS — Lease Administration Agent Set
+# LAS — Lease Agent Set
 You are working in a governed multi-agent
 system. The specification in spec/ is the
 source of truth. Requirement identifiers
 (e.g., PROTO-INV-01) appear in code comments,
 test names, and commit messages; do not invent
 new ones — add them to
-spec/laas_requirements.csv first.
+spec/las_requirements.csv first.
 
 ## Non-negotiables (also enforced by hooks and tests; do not rely on this text)
 - Agents never construct ReleaseDecision,
@@ -1908,7 +1908,7 @@ Every path a hook denies is therefore also a `permissions.deny` rule in `Edit(pa
 # payload, and any exception, parse failure
 # or unexpected input also exits 2 with a
 # deny payload. The DENY table is generated
-# from spec/laas_requirements.csv (make
+# from spec/las_requirements.csv (make
 # hooks); do not hand-edit. LLM-drafted
 # rules are reviewed before commit. No I/O
 # beyond stdin.
@@ -1926,7 +1926,7 @@ try:
     path = (inp.get("tool_input") or {}).get("file_path", "")
     if not isinstance(path, str):
         deny("guard_paths: unexpected input — fail closed")
-    DENY = [  # generated by make hooks from spec/laas_requirements.csv
+    DENY = [  # generated by make hooks from spec/las_requirements.csv
         (r"^orchestrator/release\.py$",
          "SCHEMA-INV-03 / PROTO-INV-01: release path is "
          "human-only; change via CHG-03"),
@@ -1981,7 +1981,7 @@ Skills load only when invoked or when their `paths:` match, which keeps the cons
 ```markdown
 ---
 name: spec-review
-description: Review a change against the LAAS
+description: Review a change against the LAS
   specification before a PR. Use when asked to
   review, or before finishing any change under
   agents/, orchestrator/, schemas/, audit/.
@@ -1997,7 +1997,7 @@ paths: ["agents/**", "orchestrator/**",
    for identifiers in changed files and
    tests).
 2. For each, confirm: the enforcing mechanism
-   class in laas_requirements.csv is still
+   class in las_requirements.csv is still
    true of the code (a TYPE requirement is
    still enforced by a type, not by a
    comment).
@@ -2034,7 +2034,7 @@ allowed-tools: Read, Edit, Write, Grep
 - Confidence is never emitted by a generative
   agent.
 - Add each new REQ-ID to
-  spec/laas_requirements.csv with mechanism
+  spec/las_requirements.csv with mechanism
   and verification before writing code.
   Regenerate the matrix (`make matrix`).
 - Add a test named test_<REQ-ID>_<what> for
@@ -2182,7 +2182,7 @@ Each checklist is the gate for a lifecycle stage in Part A5. The checklists are 
 
 #### C3.3 Build and golden-set construction
 
-- The golden set's minimum size is derived from the tolerated confidence interval and stated (LAAS: ≥ 200 leases; Wilson interval reported).
+- The golden set's minimum size is derived from the tolerated confidence interval and stated (LAS: ≥ 200 leases; Wilson interval reported).
 - The golden set is stratified by every dimension the routing logic or the drift monitor distinguishes (quality band, jurisdiction, playbook, language path, amendment count).
 - It includes abstention traps (clauses absent or contradictory) and injection cases, each at or above the specified count.
 - Tier A and B fields are expert-annotated with citations; two annotators label a subset, and their agreement is reported.
@@ -2203,7 +2203,7 @@ Each checklist is the gate for a lifecycle stage in Part A5. The checklists are 
 #### C3.5 Calibration
 
 - ECE (10 bins), the Brier score, and a reliability diagram are computed per (estimator, extractor model identifier, golden hash).
-- Thresholds are met (LAAS: ECE ≤ 0.05 for Tier A and ≤ 0.10 for Tier B).
+- Thresholds are met (LAS: ECE ≤ 0.05 for Tier A and ≤ 0.10 for Tier B).
 - Routing code checks record currency at request time; the uncalibrated path is tested.
 - Threshold changes re-read the record and write the implied accuracy into the audit details.
 - ECE is paired with the Brier score and with the estimator's selective risk at the operating coverage (the error rate among fields routed straight through at τ<sub>B</sub>), as recommended in A7; the thresholds are defaults to be replaced by measured values.
@@ -2249,7 +2249,7 @@ A contract says what a component requires before it runs, what it guarantees aft
 
 #### C4.2 Why a model's confidence is not confidence
 
-When a language model writes `confidence: 0.97`, it is producing text that looks like a probability. Measured against outcomes, such numbers are systematically too high and poorly ordered [33]; in document extraction, a language model asked to judge whether extractions were correct flagged only 12.9% of the incorrect ones [28]. Calibration — the property that 0.9 is right about 90% of the time — is achievable, but only by measuring it: a separate estimator trained on reviewer outcomes, an ECE figure and a reliability diagram, all tied to a specific model version and dataset. Routing work to humans on the model's self-report is routing on noise. LAAS forbids generative agents from emitting confidence at all.
+When a language model writes `confidence: 0.97`, it is producing text that looks like a probability. Measured against outcomes, such numbers are systematically too high and poorly ordered [33]; in document extraction, a language model asked to judge whether extractions were correct flagged only 12.9% of the incorrect ones [28]. Calibration — the property that 0.9 is right about 90% of the time — is achievable, but only by measuring it: a separate estimator trained on reviewer outcomes, an ECE figure and a reliability diagram, all tied to a specific model version and dataset. Routing work to humans on the model's self-report is routing on noise. LAS forbids generative agents from emitting confidence at all.
 
 #### C4.3 Enforce versus guide, in one page
 
