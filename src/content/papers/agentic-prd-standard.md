@@ -71,7 +71,7 @@ This paper presents the Agentic PRD Standard, a normative standard for the requi
 - [How to cite](#how-to-cite)
 - [References](#references)
 - [Appendix A — Glossary](#appendix-a--glossary)
-- [Appendix B — Illustrative worked example: the Portfolio Orchestration Engine](#appendix-b--illustrative-worked-example-the-portfolio-orchestration-engine)
+- [Appendix B — Illustrative worked example: the Portfolio Coordination Engine](#appendix-b--illustrative-worked-example-the-portfolio-coordination-engine)
 - [Appendix C — Reader-test protocol and question set](#appendix-c--reader-test-protocol-and-question-set)
 - [Appendix D — Claims this Standard makes about itself](#appendix-d--claims-this-standard-makes-about-itself)
 <!-- /toc -->
@@ -172,7 +172,7 @@ The Standard was developed in three passes.
 
 **From external practice.** The outline was then tested against published practice, which yielded forty amendments in six themes — product-management canon [7]–[9]; evaluation [10], [23], [28]; autonomy and guardrails [11], [13], [22]; identity and security [14], [24]; risk and compliance [15]–[18]; and machine-readability and context engineering [25]–[27] — each with its citation. All were accepted. Later versions added the evaluation-science, security, vendor and regulatory sources cited in the body.
 
-**From a first worked example.** Applying the outline to the Portfolio Orchestration Engine (POE; Appendix B) supplied fourteen additions that the external literature did not: the safety property; conflict handling as a method — deterministic keys, typed conflict status, human resolution with precedent memory (now S1.7 §C); governing invariants with their subtle violations; enforcement-mechanism class and enforcing share; prompt-only clauses with backstops; constraints that carry their source; negative user journeys; the adversarial boundary suite; success criteria with verification method and target in one table; the regulatory frame as instrument → what bites → IDs produced; the composition section; refusal to invent figures; the role-capability matrix; and the human of record enforced by type or protocol.
+**From a first worked example.** Applying the outline to the Portfolio Coordination Engine (PCE; Appendix B) supplied fourteen additions that the external literature did not: the safety property; conflict handling as a method — deterministic keys, typed conflict status, human resolution with precedent memory (now S1.7 §C); governing invariants with their subtle violations; enforcement-mechanism class and enforcing share; prompt-only clauses with backstops; constraints that carry their source; negative user journeys; the adversarial boundary suite; success criteria with verification method and target in one table; the regulatory frame as instrument → what bites → IDs produced; the composition section; refusal to invent figures; the role-capability matrix; and the human of record enforced by type or protocol.
 
 ### 1.8 How to read this paper
 
@@ -395,7 +395,7 @@ In Full form each spoke is a separately owned, separately versioned artifact wit
    - **The seam's message schema** is an S1.7 schema; the disclosed principal (H8) crosses the seam as a field.
    - **Sprawl and collaborative-failure risks** per seam, after IMDA v1.5 [18] (unverified): who owns the counterpart, what happens when both sides retry, what emergent behavior the adversarial boundary suite probes, and the inter-agent controls by reference to CRISP-AG §7 (ASI07, ASI08).
 
-**§C — Conflict handling: the required method.** The method is adopted from the Portfolio Orchestration Engine (Appendix B) and is binding wherever H0 declares it applicable — that is, wherever two or more sources can assert the same fact; single-source products record *not applicable*.
+**§C — Conflict handling: the required method.** The method is adopted from the Portfolio Coordination Engine (Appendix B) and is binding wherever H0 declares it applicable — that is, wherever two or more sources can assert the same fact; single-source products record *not applicable*.
 
 | # | Requirement |
 |---|---|
@@ -413,11 +413,11 @@ In Full form each spoke is a separately owned, separately versioned artifact wit
 1. **C-2 Typed status.** *Consolidated* (sources agree), *conflict* (sources differ — every value retained with its source, record identifier, and as-of timestamp), *single-source*; for computed values, *reconciled* or *variance* with a proposed classification the agent never resolves. A product may use an equivalent vocabulary if S1.7 maps each of its statuses to these canonical ones.
 2. **C-5 Precedence rules.** A product may declare a rule that resolves a class of conflicts automatically only if the rule is deterministic, its source is stated (system of record, contract, policy), it is versioned as governed configuration under the change gate, every application is audited, and the conflict is still recorded with the rule and the resolution shown. A precedence-resolved conflict is a resolved conflict, not a non-conflict.
 
-**Sources of the method.** The method draws on one of POE's hard constraints, three postconditions of its agents, its typed review decision with a precedent note, a staleness invariant, an evaluation requirement and a success criterion (Appendix B). **Multiple source documents** — the case of the assembling agent (Workflow §9) — are conflicts under §C: both statements are surfaced and tagged, and the disagreement is recorded in the gap list and never reconciled by the agent.
+**Sources of the method.** The method draws on one of PCE's hard constraints, three postconditions of its agents, its typed review decision with a precedent note, a staleness invariant, an evaluation requirement and a success criterion (Appendix B). **Multiple source documents** — the case of the assembling agent (Workflow §9) — are conflicts under §C: both statements are surfaced and tagged, and the disagreement is recorded in the gap list and never reconciled by the agent.
 
 ### 5.2 `S2` — Evaluation specification
 
-**Owner.** A named eval owner is assigned per product at W0. The accountable holder is named; any role is eligible, and the holder is often the Business-line Technology Lead (the business line's technology leader, distinct from the Business Line Owner who accepts the outcome at W7). A named engineer is responsible for building and running the suites, calibrating judges, and versioning the harness. The permissiveness is about who, never whether: both are named. The suite is a living artifact with clear ownership; product teams contribute tasks.
+**Owner.** A named eval owner is assigned per product at W0. The accountable holder is named; any role is eligible, and the holder is often the Business-line Technology Lead (the business line's technology leader, distinct from the Business Owner who accepts the outcome at W7). A named engineer is responsible for building and running the suites, calibrating judges, and versioning the harness. The permissiveness is about who, never whether: both are named. The suite is a living artifact with clear ownership; product teams contribute tasks.
 
 | ID | Section | Must contain |
 |---|---|---|
@@ -690,7 +690,7 @@ Next re-run: change gate for ________
 
 ### 9.6 Worked application
 
-POE (Appendix B) answers No to T1 and T2 by design, Yes to T3 and T4, and No to T5, T6 and T7, so it takes the **Full** form (POE's H0 worksheet). An internal drafting assistant with no tools, one team, one jurisdiction, no personal data, no decision about a person and no output that configures another agentic system answers No to all seven, so it takes the **Lite** form, with the S2 floor still applying.
+PCE (Appendix B) answers No to T1 and T2 by design, Yes to T3 and T4, and No to T5, T6 and T7, so it takes the **Full** form (PCE's H0 worksheet). An internal drafting assistant with no tools, one team, one jurisdiction, no personal data, no decision about a person and no output that configures another agentic system answers No to all seven, so it takes the **Lite** form, with the S2 floor still applying.
 
 ## 10. Roles and ownership
 
@@ -732,7 +732,7 @@ The role types in this table are reconciled with the Agentic Delivery Workflow's
 Appendix D records each claim the Standard makes about itself and the evidence behind it. The Standard's weakest points are these.
 
 - **The reader test has been run on the Standard only in part.** It was run on an earlier version with the model half only. The human-panel half is not reported in this version, and the test has not been re-run on the current version. Until both halves pass, the Standard has not met its own gate (§8.2).
-- **The worked examples are specifications, not results.** POE (Appendix B) and the assembling agent of the Agentic Delivery Workflow [6] are specified at Full form. They show how a set is assembled under the Standard; showing conformance needs each to pass its own reader test and to carry the vendor and security items of the current version.
+- **The worked examples are specifications, not results.** PCE (Appendix B) and the assembling agent of the Agentic Delivery Workflow [6] are specified at Full form. They show how a set is assembled under the Standard; showing conformance needs each to pass its own reader test and to carry the vendor and security items of the current version.
 - **Hub-and-spoke scaling is reasoned, not measured.** No measurement yet shows that the hub-and-spoke form scales better than a consolidated document.
 - **T7 has no external precedent.** The enterprise-critical trigger is this Standard's own contribution; no external source supplies a trigger for reach over time (§9.2).
 - **Verbal forms are applied in part.** Sections 2 to 4 are drafted in shall / should / may form; §5 onward is written in descriptive form and is read under the rule in §1.6.
@@ -902,9 +902,9 @@ Terms owned by this paper are defined here. Terms owned by another paper in the 
 - **W0 packet** → Agentic Delivery Workflow, W0 — cited at H0
 - **Workflow & Workforce Impact Record** → CRISP-AG, §5.7 — cited at H5, S5.6
 
-## Appendix B — Illustrative worked example: the Portfolio Orchestration Engine
+## Appendix B — Illustrative worked example: the Portfolio Coordination Engine
 
-The Portfolio Orchestration Engine (POE) is an illustrative portfolio engine for a commercial real estate occupier. It assembles a multinational occupier's portfolio state from lease abstracts and operational feeds and never crosses from assembling evidence into recommending or acting. It is written as a product specification in the form of *Specification-Driven Design for Agentic Systems* [2]. It illustrates how a set is assembled under this Standard; it is specified, not built.
+The Portfolio Coordination Engine (PCE) is an illustrative portfolio engine for a commercial real estate occupier. It assembles a multinational occupier's portfolio state from lease abstracts and operational feeds and never crosses from assembling evidence into recommending or acting. It is written as a product specification in the form of *Specification-Driven Design for Agentic Systems* [2]. It illustrates how a set is assembled under this Standard; it is specified, not built.
 
 ### B.1 Proportionality: Full (T3, T4)
 
@@ -912,12 +912,12 @@ T3 and T4 fire; T1, T2, T5, T6 and T7 do not (§9.6).
 
 ### B.2 Domain counterparts
 
-| Generic element | POE counterpart | Status |
+| Generic element | PCE counterpart | Status |
 |---|---|---|
 | Data regulation | GDPR / UK GDPR; client confidentiality; SOC 1 | Adopted; not independently evidenced |
 | External validation framework | EU AI Act Art. 6(3) preparatory-task position; state licensing law; RICS AI standard; USPAP AO-41 | Adopted; not independently evidenced |
 | Ground-truth expert panel (analog of a clinical-review board) | Candidates: licensed account leads; a model risk / AI governance board; an external auditor; a new SME panel | Chosen per deployment |
-| Authoritative knowledge corpus | LAAS released abstracts and derived critical dates; FM, transaction, project, and GL feeds | Adopted; not independently evidenced |
+| Authoritative knowledge corpus | LAS released abstracts and derived critical dates; FM, transaction, project, and GL feeds | Adopted; not independently evidenced |
 | Human approver | Licensed account lead (human of record) | Adopted; not independently evidenced |
 | Workflow being attacked | The quarterly portfolio review | Adopted; not independently evidenced |
 | Business lever | Candidates: account-team time; client retention and renewal (trust); business-line margin | Chosen per deployment |
@@ -928,9 +928,9 @@ T3 and T4 fire; T1, T2, T5, T6 and T7 do not (§9.6).
 
 ### B.4 Crosswalk
 
-> **Ratings and locations.** "Exemplary" below is the author's judgment during the crosswalk, not evidence. Locations are given by chapter of POE's specification, which follows SDD's form — intent, behavioral contracts, protocol invariants, governance, traceability [2].
+> **Ratings and locations.** "Exemplary" below is the author's judgment during the crosswalk, not evidence. Locations are given by chapter of PCE's specification, which follows SDD's form — intent, behavioral contracts, protocol invariants, governance, traceability [2].
 
-| Standard element | Where POE carries it | Status |
+| Standard element | Where PCE carries it | Status |
 |---|---|---|
 | H0 | Front matter; traceability chapter | Partial — no claims matrix, no reader-test record, no worksheet |
 | H1 | Executive summary | Gap — not a customer-language PR/FAQ |
@@ -1022,7 +1022,7 @@ The Standard applies its own claims discipline (§8.4) to itself.
 | The control-state vocabulary (*specified* / *implemented* / *demonstrated* / *retired*) used in H14, S3.4 and S3.7 is SEC's; this Standard uses it and does not define it | Yes | SEC §3 [4]; the series glossary names SEC as owner. Its mapping to external audit vocabularies is SEC's to verify (unverified) |
 | Vendor facts in S1.9, S4.5, S5.5 are cited from VCS and not restated | Yes | VCS §4, VC-01 to VC-09 [5]; the series glossary; §3.1 rule 3 |
 | Three terms are this Standard's own: disclosed principal, overturn authority, task validity audit | Yes — the constructs are drawn from Art. 50(1), the CPPA ADMT test and OpenAI's SWE-bench Verified post; the names and their placement in H8 and S2.1 are this Standard's | The series glossary (owner: this Standard); Appendix A |
-| The worked examples conform to the Standard — POE (Appendix B) and the assembling agent (Workflow §9) | Specified, not demonstrated | Both sets are specified at Full form; showing conformance needs each to pass its own reader test and to carry the vendor and security items of the current version |
+| The worked examples conform to the Standard — PCE (Appendix B) and the assembling agent (Workflow §9) | Specified, not demonstrated | Both sets are specified at Full form; showing conformance needs each to pass its own reader test and to carry the vendor and security items of the current version |
 | Hub-and-spoke form scales better than a consolidated document | Reasoned, not demonstrated | Evidence not published; no measurement yet |
 | This is a state-of-the-art definition of an agentic PRD | Not claimed | The Standard claims conformance to the cited practice as of September 2026, not superiority |
 | “Exemplary” ratings in Appendix B.4 | Author's judgment | Not evidence |
