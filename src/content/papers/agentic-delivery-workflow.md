@@ -4,8 +4,8 @@ subtitle: "An eight-stage, gate-closed path from request to monitored production
 series: "Agentic AI Governance in Practice"
 seriesPart: 7
 code: "WF"
-version: "1.10"
-date: "2026-10"
+version: "1.11"
+date: "2026-12"
 author: "David Reed, PhD"
 description: "An eight-stage workflow (W0–W7) that binds a governance framework, a requirements standard, a design method and a harness specification into one executable, evidence-gated path from request to monitored production."
 keywords: ["agentic AI", "AI governance", "delivery workflow", "lifecycle gates", "RACI", "harness engineering", "EU AI Act", "NIST AI RMF", "OWASP Agentic Top 10"]
@@ -16,7 +16,7 @@ readTime: 45
 
 <p class="paper-dek">An eight-stage, gate-closed path from request to monitored production for enterprise agentic AI</p>
 
-<p class="paper-meta"><strong>Version 1.10</strong> · October 2026 · David Reed, PhD</p>
+<p class="paper-meta"><strong>Version 1.11</strong> · December 2026 · David Reed, PhD</p>
 
 <nav class="series-nav" aria-label="Series"><p><strong>Agentic AI Governance in Practice</strong> — Part&nbsp;7&nbsp;of&nbsp;7</p><ol><li><a href="/papers/crisp-ag/">CRISP-AG</a></li><li><a href="/papers/agentic-prd-standard/">Agentic PRD Standard</a></li><li><a href="/papers/specification-driven-design/">Specification-Driven Design</a></li><li><a href="/papers/agentic-harness-specification/">Harness Specification</a></li><li><a href="/papers/agentic-security-specification/">Security Specification</a></li><li><a href="/papers/vendor-control-specification/">Vendor Control Specification</a></li><li><span class="current" aria-current="page">Agentic Delivery Workflow</span></li></ol></nav>
 
@@ -24,7 +24,7 @@ readTime: 45
 
 Enterprise agentic AI is governed today by documents that each own one part of the problem. A governance framework defines autonomy positions and impact artifacts; a requirements standard defines what a product's document set must contain; a design method defines how a specification becomes enforceable; a harness specification defines runtime controls and lifecycle gates. Each is coherent on its own. Read together, they present three gate numberings, two role vocabularies, and no executable path from a request to a monitored production system.
 
-This paper presents the Agentic Delivery Workflow: an eight-stage spine, W0 to W7, that binds those documents without restating them. Every stage has typed inputs and outputs, an exit checklist in which each item names its evidence, a responsible role, an approver, and a return path when its gate fails. The workflow unifies eleven roles in one RACI, compiles sections of the product requirements document into harness controls, fixes the point at which a claim moves from *specified* to *demonstrated*, and records twenty-one conflicts between its source frameworks together with the resolution and the owning document. It is generated from a machine-readable definition so that an agent can execute it. The worked example is an assembling agent that drafts document sets for other agents while living inside the same boundaries it writes.
+This paper presents the Agentic Delivery Workflow: an eight-stage spine, W0 to W7, that binds those documents without restating them. Every stage has typed inputs and outputs, an exit checklist in which each item names its evidence, a responsible role, an approver, and a return path when its gate fails. The workflow unifies twelve roles in one RACI, compiles sections of the product requirements document into harness controls, fixes the point at which a claim moves from *specified* to *demonstrated*, and records twenty-one conflicts between its source frameworks together with the resolution and the owning document. It is generated from a machine-readable definition so that an agent can execute it. The worked example is an assembling agent that drafts document sets for other agents while living inside the same boundaries it writes.
 
 **Keywords:** agentic AI; AI governance; delivery workflow; lifecycle gates; RACI; harness engineering; EU AI Act; NIST AI RMF; OWASP Agentic Top 10
 
@@ -32,7 +32,7 @@ This paper presents the Agentic Delivery Workflow: an eight-stage spine, W0 to W
 
 - **One spine, eight stages.** W0 to W7 replace three incompatible gate numberings; each stage records the named gate it closes, so nothing in the source frameworks is lost.
 - **Exit criteria as evidence, not opinion.** Every exit check names the artifact or run identifier that proves it; a failed gate without a logged exception is a stop, not a warning.
-- **One RACI for eleven roles.** The roles of the requirements standard and the harness specification are reconciled, with Legal and a Vendor Control Owner added where the governance framework requires them.
+- **One RACI for twelve roles.** The roles of the requirements standard and the harness specification are reconciled, with Legal and a Vendor Control Owner added where the governance framework requires them.
 - **PRD-to-control compilation.** Sections of the product's document set compile into harness controls by explicit rules, so a boundary written in the requirements becomes a deny rule in the runtime.
 - **A precedence rule and a conflicts register.** When the sources disagree, the non-owning document is edited to cite the owner; twenty-one resolved conflicts are recorded with their reasons.
 - **Agent-executable by construction.** The stage table and stage specifications are generated from a YAML definition; the assembling agent that executes the workflow is itself governed by it.
@@ -43,7 +43,7 @@ This paper presents the Agentic Delivery Workflow: an eight-stage spine, W0 to W
 - [1. Introduction](#1-introduction)
 - [2. Background: the documents this workflow binds](#2-background-the-documents-this-workflow-binds)
 - [3. The spine — eight stages](#3-the-spine--eight-stages)
-- [4. Roles — one RACI, eleven roles](#4-roles--one-raci-eleven-roles)
+- [4. Roles — one RACI, twelve roles](#4-roles--one-raci-twelve-roles)
 - [5. Artifact flow — three frameworks, one document set](#5-artifact-flow--three-frameworks-one-document-set)
 - [6. Stage specifications](#6-stage-specifications)
   - [W0 — Intake and classify](#w0--intake-and-classify)
@@ -111,14 +111,15 @@ Section 2 places the workflow among the series' documents and states the precede
 | 4 | Enterprise Agentic AI Harness Specification v1.3 [4] | HS | Runtime controls HRN-01 to HRN-12 and lifecycle Gates 0–4 |
 | 5 | Agentic Security Specification v1.0 [5] | SEC | Runtime and record security controls SEC-01 to SEC-23, the Managed Runner Baseline, the isolation boundary |
 | 6 | Vendor Control Specification v1.0 [6] | VCS | Terms of vendor use — the Approved AI Service Register, the Vendor Service Profile, spend-governor content |
-| 7 | Agentic Delivery Workflow v1.10 (this paper) | WF | The stage sequence that binds them, W0–W7 |
+| 7 | Agentic Delivery Workflow v1.11 (this paper) | WF | The stage sequence that binds them, W0–W7 |
 
 ### 2.2 Precedence
 
 When the sources differ, ownership decides:
 
-- **CRISP-AG** governs the definition of governance concepts and artifacts — autonomy positions, agent class, lifecycle phases, impact assessment, workforce impact, the agent identity record, the capability frontier, standing governance invariants, and the consequential-decision flag;
-- the **Standard** governs the content and structure of the document set;
+- **CRISP-AG** governs the definition of governance concepts and artifacts — autonomy positions, agent class, lifecycle phases, impact assessment, workforce impact, the agent identity record, the capability frontier, standing governance invariants, and the consequential-decision flag — including the AI System Impact Assessment as an artifact;
+- the organization’s **responsible AI standard** governs the responsible AI tier (defined in Harness Specification §1.4), the depth of impact assessment and review each tier requires, and the responsible AI review; where a stage checks one of its requirements, the exit check states it in full;
+- the **Standard** governs the content and structure of the document set, including where responsible AI evidence is recorded in the hub;
 - **SDD** governs specification form;
 - the **Harness Specification** governs controls and runtime;
 - the **Vendor Control Specification** governs the terms of vendor use, and the **Security Specification** governs runtime and record security controls;
@@ -153,9 +154,9 @@ Figure 1 shows the eight stages and the order in which they run; the table below
 
 **Named gates preserved.** Harness Gate 0 = W0; Gate 1 = W2; Gate 2 = W4; Gate 3 = W6; Gate 4 = W7. The Standard's completeness test = W1; its reader test = W3; its change gate = the loop in §8. SDD's chapter gates — contracts, protocol invariants, governance, traceability — close inside W2.
 
-## 4. Roles — one RACI, eleven roles
+## 4. Roles — one RACI, twelve roles
 
-The Harness Specification names seven roles; the Standard names seven role types. Five coincide; two exist only in the Standard (Architect, Eval Owner); one exists only in the Harness Specification — the Business Owner, the line's outcome owner, not to be confused with the **Business-line Technology Lead**, the line's technology leader, who may hold the Eval Owner role. The workflow uses one vocabulary of eleven roles: those nine, plus **Legal** (required by CRISP-AG §5.1.1, which sets a Legal review level on every DAS classification) and the **Vendor Control Owner** (required by the Vendor Control Specification §6, under which the role owns the vendor registers, the Vendor Service Profiles and the budgets). The mapping is recorded so that either source document can still be read.
+The Harness Specification names seven roles; the Standard names seven role types. Five coincide; two exist only in the Standard (Architect, Eval Owner); one exists only in the Harness Specification — the Business Owner, the line's outcome owner, not to be confused with the **Business-line Technology Lead**, the line's technology leader, who may hold the Eval Owner role. The workflow uses one vocabulary of twelve roles: those nine, plus **Legal** (required by CRISP-AG §5.1.1, which sets a Legal review level on every DAS classification), the **Vendor Control Owner** (required by the Vendor Control Specification §6, under which the role owns the vendor registers, the Vendor Service Profiles and the budgets) and the **Responsible-AI Lead** (required by CRISP-AG §5.1.1’s responsible AI review level; duties in Harness Specification §2). The mapping is recorded so that either source document can still be read.
 
 | Role | Harness Specification | Standard role type | Owns in this workflow |
 |---|---|---|---|
@@ -170,6 +171,7 @@ The Harness Specification names seven roles; the Standard names seven role types
 | Harness Engineer | Harness Engineer | Platform operator | The harness binding; ledgers, telemetry, distribution; deployment |
 | Legal | — | Legal (DAS rows) | Consulted on every DAS classification at W0; approves any PROHIBITED or HUMAN-ONLY row whose source is a regulatory waiver, statutory exposure, contract decision, negotiation position or executory commitment (CRISP-AG §5.1.1); consulted at the change gate when such a row changes |
 | Vendor Control Owner | — | — | The Approved AI Service Register, the Vendor Service Profiles and the Vendor Change Register (VCS §6); partners with Legal on the clause checklist and with Finance on budgets and showback; consulted on vendor rows at W0, on VSP currency and model tier at W2 (Gate 1), and at W7 (Gate 4); responsible for vendor-change capture (SDD CHG-05) at the change gate |
+| Responsible-AI Lead | Responsible-AI Lead (§2) | Responsible AI / Privacy approver — the responsible AI seat (H8) | Confirms the responsible AI tier at W0; holds the responsible AI review for Elevated and High tiers before Gate 1 and Gate 3; approves the fairness sub-suite’s groups, metric and tolerance; approves the hub’s responsible AI record; consulted at the change gate on a tier change or a re-review trigger |
 
 ![Matrix of roles against stages W0 to W7 showing who approves, who is responsible and who is consulted at each stage.](./figures/agentic-delivery-workflow/fig-2-raci.svg)
 
@@ -211,7 +213,7 @@ After each specification, a short **worked example** shows how the Portfolio Coo
 | W0-2 | EU AI Act tier determined with the Annex III checklist and the Art. 2 applicability test per geography | S4.2; Gate 0 record |
 | W0-3 | NIST GAI twelve-risk applicability reviewed | S4.3 deltas |
 | W0-4 | Proportionality worksheet T1–T7 answered with evidence IDs; form selected; per-spoke promotions marked | H0 |
-| W0-5 | ISO/IEC 42005 impact assessment scheduled (Full) and DPIA scheduled (personal data) | S4.4 status |
+| W0-5 | AI System Impact Assessment (CRISP-AG §5.6) scheduled at the depth the responsible AI tier requires — the screen for every product, the full assessment for Elevated, and for High the full assessment with the elements of ISO/IEC 42005:2025, 5.10 and Clause 6 — and each assessment the law triggers, including DPIA screening where personal data is processed, scheduled as a module of it before the event the law names | S4.4 status |
 | W0-6 | One-sentence safety property and at most three governing invariants drafted, with their sources | H3, H4 |
 | W0-7 | All six H9 fixed categories answered yes or no with a source — the six mandatory DAS rows, each PROHIBITED unless answered yes | H9 |
 | W0-8 | Registry pre-entry created with name, tier and sponsor candidate | Registry ID |
@@ -220,6 +222,8 @@ After each specification, a short **worked example** shows how the Portfolio Coo
 | W0-11 | DAS drafted — every technically possible action listed with a position, an enforcing mechanism and the required approvers; Legal consulted on PROHIBITED and HUMAN-ONLY rows | H8 |
 | W0-12 | Consequential-decision screen answered (Standard T6) and CRISP-AG agent class recorded | H0 worksheet |
 | W0-13 | Every vendor service the design depends on — model endpoint, gateway, configured-agent platform, MCP server, hosted tool — has an Approved AI Service Register row whose posture is not *prohibited*, and a Vendor Service Profile reference recorded in H0; the Vendor Control Owner is consulted on the rows | H0; register row IDs; VSP IDs |
+| W0-14 | Prohibited-use screen answered practice by practice with a reason — any *yes* ends the review with the outcome reject; the legal-role record completed by Legal; the responsible AI tier assigned with evidence for each condition (Harness Specification §1.4) and confirmed by the Responsible-AI Lead; where the product recommends or sets prices, fees, terms or supply and either uses competitors’ nonpublic or pooled information or could align the organization’s decisions with competitors’, competition counsel’s review recorded before Gate 0 closes | H0 responsible AI record |
+| W0-15 | Impact-assessment screen complete (CRISP-AG §5.6.1): affected non-users, vulnerable groups, workers’ representatives and societal impacts named, or none recorded with a reason; the assessments the law triggers scheduled; the automated-decision determination recorded — for each output concerning a natural person, whether it is solely automated or a score given a determining role, its effect on the person and the persons’ jurisdictions — decided for the controller by the Business Owner on the Data Protection Officer’s recorded advice; the consumer-report screen answered; and the rights that attach at any tier recorded | Impact-assessment screen |
 
 **Return path on failure:** none — W0 is the entry stage.
 
@@ -249,6 +253,7 @@ After each specification, a short **worked example** shows how the Portfolio Coo
 | W1-8 | Open-questions log with an owner per item | H12 |
 | W1-9 | Honest-claims matrix with an evidence ID per claim; no claim outside H14 | H14 |
 | W1-10 | Completeness test signed by the AI Product Owner, Eval Owner and AI Risk Officer | H0 |
+| W1-11 | H0 carries the responsible AI record — screen answer, tier and the conditions that set it, impact-assessment dates, review outcome or review pending, open conditions, waivers, next re-review; H5 names affected non-users, vulnerable groups, the accessibility target and consulted stakeholders | H0; H5 |
 
 **Return path on failure:** W0, if hub content changes the tier or the worksheet answers.
 
@@ -278,6 +283,7 @@ After each specification, a short **worked example** shows how the Portfolio Coo
 | W2-8 | Regulatory frame table, and a jurisdiction row for every geography the system is deployed in or whose users use the output | S4.1, S4.2 |
 | W2-9 | Gate 1 approval recorded | AIGB record |
 | W2-10 | Each S3 threat-model row names the implementing artifact (file, setting, hook, policy or vendor admin-plane control) and its control state — specified, implemented or demonstrated (SEC §3); no row is left as an asserted property | S3 rows; SEC control-state table |
+| W2-11 | Elevated and High tiers: the responsible AI review outcome recorded before Gate 1, with no condition due at Gate 1 open or unwaived; the hub’s responsible AI record carries every section the tier requires | H0 |
 
 **Return path on failure:** W1, via a spec delta, if a contract or ADR contradicts a hub boundary or invariant.
 
@@ -306,6 +312,7 @@ After each specification, a short **worked example** shows how the Portfolio Coo
 | W3-7 | M generated and validated against the hub — zero discrepancies; every H9 "no" has a negative scenario | `M/README`, `M/specs` |
 | W3-8 | Reader test run — model half and human panel — with the Standard's Appendix C question set | H0 reader-test record |
 | W3-9 | No unresolved wrong or uncertain reader-test answers | H0 |
+| W3-10 | Where the tier requires them: the fairness sub-suite, with groups, metric and tolerance approved by the Responsible-AI Lead; a negative task per applicable content-harm category; and a negative task per foreseeable misuse in H9 — specified in S2.2 | S2.2 |
 
 **Return path on failure:** W1 or W2 for each wrong reader-test answer — the defect is in the document, not the reader.
 
@@ -390,6 +397,7 @@ After each specification, a short **worked example** shows how the Portfolio Coo
 | W6-6 | Annex III agents only — Harness §7 obligations evidenced (human oversight per action, adversarial-testing artifacts, post-market plan, incident path) | Harness §7 record |
 | W6-7 | Gate 3 approval recorded | AI Risk Officer record |
 | W6-8 | Injection evaluation reports attack success rate against a static corpus and an adaptive attacker, with task utility, for defended and undefended configurations (SEC §7); control states move to *demonstrated* here and only here, each with a run ID | SEC §7 report; run IDs |
+| W6-9 | Fairness sub-suite results within tolerance on the holdout set, or a recorded mitigation or Harness Specification §2.1 waiver; content-harm and misuse tasks pass at zero tolerance; High tier: the independent challenge (Harness Specification §3.4) closed and the review outcome updated before Gate 3 | Eval run IDs; H0 |
 
 **Return path on failure:** W5 for failures; W2 or W3 for specification defects — via delta.
 
@@ -419,6 +427,8 @@ After each specification, a short **worked example** shows how the Portfolio Coo
 | W7-8 | Gate 4 approval recorded | AIGB record |
 | W7-9 | One cap event or alert exercised end to end before Gate 4; the model tier table is pinned and each pinned identifier has a named successor in the Vendor Service Profile | Run ID; VSP lifecycle block |
 | W7-10 | Demotion criteria (CRISP-AG §5.1.3) defined per DAS action, and the monitoring that triggers them live; agent-registry reconciliation (Entra Agent ID / Agent 365, or the stack's registry) scheduled with an owner | Monitoring dashboard ID; registry reconciliation schedule |
+| W7-11 | Where the law or the tier requires a redress route: the channel published, the owner named, and a test contact answered within the stated response time. Where California ADMT applies: a test showing that an opted-out record is excluded from the next queued run, including runs that service providers and contractors make for the organization. Where UK data subjects are affected: the route to the organization’s privacy complaint process (DPA 2018 s.164A) is live. Where notice before use is required: it has been given by the time the strictest S4.2 row requires, with delivery evidence | Test contact record; delivery evidence |
+| W7-12 | Elevated and High tiers: the responsible AI metrics (Harness Specification §5) emitting with owners and thresholds, with launch-period absolute thresholds until 90 days of data exist; the re-review date set for the tier; the regulatory reporting tracks of the incident runbook (S5.4; Harness Specification §3.5) in place, with the on-call route tested out of hours; High tier: the review outcome ratified by the AIGB with Gate 4 | Dashboards; AIGB record |
 
 **Return path on failure:** the change gate, on drift, a standards change or a request.
 
@@ -461,9 +471,9 @@ The Harness Specification gives each control's equivalent on the Claude, OpenAI,
 
 Once a product is in production, every change re-enters through one loop, shown in Figure 5.
 
-![Flowchart of the change gate: trigger, spec delta, suites pass, owners approve, archive, re-run the worksheet, then return to W5 or W7.](./figures/agentic-delivery-workflow/fig-5-change-gate.svg)
+![Flowchart of the change gate: trigger, spec delta, suites pass, owners approve, archive, re-run the worksheet and re-screen the responsible AI tier, then return to W5 or W7.](./figures/agentic-delivery-workflow/fig-5-change-gate.svg)
 
-*Figure 5 — Any trigger — a drift definition firing, a change request, a standards-watch item landing, the size rule tripping — enters as a spec delta, passes the suites, collects the owners' approvals, archives into `specs/`, and re-runs the proportionality worksheet. Code or behavior changes return to W5; configuration-only changes within the runtime bounds return to W7.*
+*Figure 5 — Any trigger — a drift definition firing, a change request, a standards-watch item landing, the size rule tripping — enters as a spec delta, passes the suites, collects the owners' approvals — the Responsible-AI Lead's among them for changes to the responsible AI record or the fairness sub-suite — archives into `specs/`, re-runs the proportionality worksheet, and re-screens the responsible AI tier. Code or behavior changes return to W5; configuration-only changes within the runtime bounds return to W7.*
 
 **Triggers.** A drift definition fires (S2.8); a change request arrives; a standards-watch item lands (S4.7); the size rule trips (Standard §9.4).
 
@@ -471,9 +481,10 @@ Once a product is in production, every change re-enters through one loop, shown 
 
 1. A spec delta is written in `M/changes/<name>` with its predicted fix and predicted risk.
 2. The regression and adversarial boundary suites pass on the new configuration.
-3. The spoke owners approve; the AI Risk Officer also approves any change to the model, prompt, judge, estimator, ordering, confidentiality or freshness.
+3. The spoke owners approve; the AI Risk Officer also approves any change to the model, prompt, judge, estimator, ordering, confidentiality or freshness; the Responsible-AI Lead approves any change to the hub’s responsible AI record or to the fairness sub-suite’s groups, metric or tolerance.
 4. The delta is archived: it folds into `specs/`, the set's version advances, and the verdict is recorded at the next iteration.
 5. The proportionality worksheet is re-run.
+6. The responsible AI tier is re-screened and any re-review trigger recorded. A change that raises the tier triggers a responsible AI re-review; one that lowers it takes effect only when the Responsible-AI Lead confirms it.
 
 **Returns.** Code or behavior changes return to W5; configuration-only changes within the product's runtime bounds return to W7.
 
@@ -539,6 +550,15 @@ Binding seven documents exposes places where they disagree. The register below r
 | 22 | Harness §4 stack table; VCS Appendix B configured-agent profiles | For an agent configured inside Copilot Studio or Microsoft 365 Copilot there is no harness — the vendor's admin plane is the harness | Appendix B gains Microsoft columns with coverage grades; an Alert-only or None row imposes the DAS ceiling stated in VCS §4 (VC-06) | The controls apply to configured agents; the mechanism differs |
 | 23 | CRISP-AG §5.1.1 Finance / Procurement approval level; the RACI | No role owns the vendor registers, the budgets or the clause checklist | Vendor Control Owner added as the eleventh role; Finance consulted at W2 | A budget without an owner is a number |
 | 24 | CRISP-AG §5.5 containment (identity-record field); "containment boundary" in security usage | The same word for a governance halt and a runtime isolation boundary | CRISP-AG owns *containment*; SEC owns *isolation boundary* (HRN-11); "containment boundary" is not a term | One owner per term |
+| 25 | Standard S4.4; CRISP-AG §5.6; Harness §3.1 Gate 0 | Three documents asked for an impact assessment (ISO/IEC 42005 in Full form; the AI System Impact Assessment; Microsoft Responsible AI Standard Goal A1) | The AI System Impact Assessment is the one assessment; S4.4 and Gate 0 cite it; the responsible AI tier sets its depth | One assessment, one place; CRISP-AG owns the artifact |
+| 26 | CRISP-AG §5.1.1 responsible AI review level; the eleven-role RACI; Harness §2 | The review level was named but no role held it | Responsible-AI Lead added as the twelfth role; duties in Harness §2 | A review level without a role is a blank signature |
+| 27 | Harness §7 items 4, 6, 7 (high-risk agents only); responsible AI tiers | Bias monitoring, incident reporting and transparency were required only above the Annex III bar | Below that bar the responsible AI tier decides which apply, and at what depth (Harness §7) | Risk set by use, not only by Annex III status |
+| 28 | Harness §2.1 exceptions; responsible AI waivers | Two waiver mechanisms were possible, and an exception could be read to waive a legal duty | A responsible AI waiver is a Harness §2.1 exception with four added fields. Legal classifies every proposed waiver, at every tier, as organization-only or as touching a legal duty; one that touches a legal duty is refused and is not put to the AIGB | One exception register, one expiry rule; legal minima are not waivable |
+| 29 | The Standard’s retention and deletion schedule; Harness HRN-06 and SEC-04 append-only, tamper-evident ledgers | Erasure meets immutability | Personal data stays out of ledger rows where it can; rows carry a random pseudonymous reference, not one derived from identity. Personal data that enters a row sits under a per-subject key; erasure destroys every copy of the key and the derived copies, and is a claim to prove by a tested procedure. Backups that still hold the key are kept beyond use and never restored without replaying the erasure register, which is kept outside them; the chain stays verifiable (Harness Appendix B). **Open until the DPO approves the design and the erasure test passes** | Both rules kept true; the DPO decides |
+| 30 | Standard H8 “Responsible AI / Privacy” approver; CRISP-AG §5.1.1 | Who signs was undefined | Two seats: the Responsible-AI Lead for responsible AI; the DPO for privacy, whose signature records advice and monitoring — the processing decision is the controller’s, taken by the Business Owner; both seats sign T6 rows (interim) | A DPO who decides purposes and means is placed in a conflict (GDPR Art. 38(6)) |
+| 31 | Standard §1.2 (an output a human relies on); §1.3 (no tools, no state and no reliance excluded) | A predictive model whose output is relied on fell between the two | Such a model meets the responsible AI requirements under a traditional machine-learning profile | Risk set by use, not technique (EU AI Act Art. 6) |
+| 32 | CRISP-AG §5.5 audit anchor (“longest applicable regulatory period”); Illinois BIPA and Texas CUBI destruction maxima | A retention default would breach the statutory maxima for biometric identifiers | Retention floors apply subject to statutory maxima; a legal hold, scoped by Legal to its matter, suspends deletion and key destruction for the data it covers, and Legal resolves a conflict between a hold and a maximum by jurisdiction | Both rules kept true |
+| 33 | Responsible AI tiers, which set review depth; the rights the law attaches to automated decisions and to notice, whatever the tier | An earlier draft gave explanation, appeal and notice rights only at High tier | Rights before tiers: automated-decision rights, notice before use, the legal branches of the redress route and the consumer-report steps apply at any tier where the law attaches them; the tier sets review depth only; W0-15 records them | The law decides whether a legal duty applies, not the tier |
 
 ## 12. Discussion and limitations
 
@@ -557,7 +577,7 @@ Binding seven documents exposes places where they disagree. The register below r
 
 The YAML definition and this document are versioned together. A change is a pull request reviewed by two AIGB members; a change to stage exit checks or to the §7 compile rules additionally requires the AI Risk Officer's sign-off. The AIGB reviews the workflow quarterly against changes in the NIST AI RMF, ISO/IEC 42001, EU AI Act guidance, the OWASP catalogs, MITRE ATLAS and vendor policy — the same cadence as the Harness Specification. All exceptions are logged with an expiry, an owner and a compensating control.
 
-The quarterly review is a single review of the documents the workflow binds, rather than a separate review of each. Its agenda is the vocabulary-register lint — one owner per term, glossaries generated from a shared register — and the §11 conflicts table.
+The quarterly review is a single review of the documents the workflow binds — the organization’s responsible AI standard among them — rather than a separate review of each. Its agenda is the vocabulary-register lint — one owner per term, glossaries generated from a shared register — and the §11 conflicts table. The review that ratifies an edition of a companion document also receives a dependency manifest naming the approved edition of each companion control a gate relies on — a gate check that relies on a pending change is recorded as *dependency open*, not passed — and the inventory of AI systems already in use, each with an accountable owner and a recorded disposition.
 
 ## 13. Conclusion
 
@@ -569,7 +589,7 @@ Research and drafting assistance from Claude (Anthropic); all decisions and clai
 
 ## How to cite
 
-Reed, D. (2026). *Agentic Delivery Workflow* (Version 1.10). Agentic AI Governance in Practice, Part 7. https://drdavidreed.com/papers/agentic-delivery-workflow/
+Reed, D. (2026). *Agentic Delivery Workflow* (Version 1.11). Agentic AI Governance in Practice, Part 7. https://drdavidreed.com/papers/agentic-delivery-workflow/
 
 This paper is licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
 
@@ -597,7 +617,7 @@ This paper is licensed under [Creative Commons Attribution 4.0 International (CC
 
 ## Appendix A — Unified RACI
 
-A = approves the gate · R = responsible for the artifact · C = consulted · — = not involved. (Annex III) = Annex III agents only; (DAS) = Legal approves the DAS rows that have a legal source; (S3), (S4), (M) and (T5) name the artifact or trigger in scope.
+A = approves the gate · R = responsible for the artifact · C = consulted · — = not involved. (Annex III) = Annex III agents only; (DAS) = Legal approves the DAS rows that have a legal source; (S3), (S4), (M) and (T5) name the artifact or trigger in scope; for the Responsible-AI Lead, (tier) is the tier confirmation and (review, …) the responsible AI review at the tiers named.
 
 | Role | W0 | W1 | W2 | W3 | W4 | W5 | W6 | W7 |
 |---|---|---|---|---|---|---|---|---|
@@ -612,6 +632,7 @@ A = approves the gate · R = responsible for the artifact · C = consulted · �
 | Harness Engineer | — | — | C | C | R | R | C | R |
 | Legal | C / A (DAS) | C | C | — | — | — | — | C |
 | Vendor Control Owner | C | — | C | — | — | — | — | C |
+| Responsible-AI Lead | A (tier) | C | A (review, Elevated/High) | C | — | — | A (review, High) | C |
 | Product engineering | — | — | C | R (M) | C | R | C | C |
 
 Finance is consulted at W2 on budgets (§4; conflict 23) but holds no gate, so it has no row.
@@ -665,15 +686,15 @@ Phases are methodological; stages are gated. A phase may span stages; no stage c
 
 | CRISP-AG phase | Workflow stage(s) | Phase outputs consumed or produced |
 |---|---|---|
-| 1 Business and Stakeholder Understanding | W0; H1–H5 in W1 | Problem statement, baseline, DAS draft, RACI, consequential-decision screen, workforce-impact draft |
-| 2 Operational Context Assembly | W0–W1 | Context specification, constraint log, system inventory; agent identity record created at registry pre-entry; impact-assessment screen at W0, full assessment at W2 |
+| 1 Business and Stakeholder Understanding | W0; H1–H5 in W1 | Problem statement, baseline, DAS draft, RACI, consequential-decision screen, workforce-impact draft; prohibited-use screen and responsible AI tier |
+| 2 Operational Context Assembly | W0–W1 | Context specification, constraint log, system inventory; agent identity record created at registry pre-entry; impact-assessment screen at W0, full assessment at W2 at the depth the responsible AI tier requires |
 | 3 Data and System Landscape Discovery | Inputs to W2 (S1.4) | API catalog, permission matrix, latency and dependency map, identity model |
 | 4 Data and Context Preparation | W2 and W5 | RAG corpus, tool specs, system prompt, data classifications |
 | 5 Agent Architecture Design | W2 | ADRs, orchestration design, contracts, HITL specification — constrained by the to-be workflow and the T6 flag |
 | 6 Trust, Governance, and Risk Framework | W2 (S3, S4) and W4 (binding) | Threat model, audit specification, compliance mapping, tier policy, pipeline circuit-breaker |
 | 7 Capability Frontier Evaluation | W3 (specification) and W6 (evidence; S2.10 graduation) | Frontier map, evaluation scorecard, regression suite, reviewer-capacity check |
 | 8 Workflow Integration and Change Management | W7 (with workforce-impact completion, S5.6) | As-is and to-be process, enablement plan, HITL operations, signed role-impact table |
-| 9 Iterative Refinement and Scale | W7 monitoring and the change gate (§8) | Observability, model-update approval, prompt versioning, scaling gates, standing governance invariants, identity-record and impact-assessment refresh |
+| 9 Iterative Refinement and Scale | W7 monitoring and the change gate (§8) | Observability, model-update approval, prompt versioning, scaling gates, standing governance invariants, identity-record and impact-assessment refresh; responsible AI re-review |
 
 ## Appendix E — Glossary
 
@@ -685,7 +706,7 @@ Terms owned by this paper are defined here. Terms owned by another paper in the 
 - **Business-line Technology Lead** (§4) — a business line's technology leader; distinct from the Business Owner; may hold the Eval Owner role.
 - **Change gate** (§8) — trigger → spec delta → suites pass → owners approve → archive → worksheet re-run; product-level change control. A vendor-initiated change enters as the change class "vendor change absorbed" (STD S6.2; SDD CHG-05).
 - **Precedence of documents** (§2.2) — CRISP-AG owns governance concepts and artifacts; the Standard owns the content and structure of the set; SDD owns specification form; the Harness Specification owns controls and runtime; the Vendor Control Specification owns the terms of vendor use; the Security Specification owns runtime and record security controls; the workflow binds them. A conflict is resolved by editing the non-owning document to cite the owner.
-- **Roles** (§4; eleven in all) — AI Governance Board; AI Product Owner; Business Owner; AI Risk Officer; Architect; Eval Owner; AI Security Reviewer; Data Protection Officer; Harness Engineer; Legal; Vendor Control Owner (duties defined in VCS §6).
+- **Roles** (§4; twelve in all) — AI Governance Board; AI Product Owner; Business Owner; AI Risk Officer; Architect; Eval Owner; AI Security Reviewer; Data Protection Officer; Harness Engineer; Legal; Vendor Control Owner (duties defined in VCS §6); Responsible-AI Lead.
 - **Stages W0–W7** (§3) — intake and classify; hub; SDD specification; evaluation specification and M; harness binding; build under harness; evaluation and red team; deploy and monitor.
 - **W0 packet** (W0) — the intake bundle carrying the W0 outputs, the decision log, the exception log and the scored exit checklist, including a Vendor Service Profile reference and a register row for every vendor dependency. The AI Product Owner brings it to Gate 0, and it becomes the source specification for W1.
 
@@ -713,6 +734,13 @@ Terms owned by this paper are defined here. Terms owned by another paper in the 
 - **Unattended run** → Enterprise Agentic AI Harness Specification, §1.4 and HRN-04 — cited at W4-3.
 - **Vendor Control Owner** → Vendor Control Specification, §6 — cited at §4.
 - **Vendor Service Profile** → Vendor Control Specification, §4 (VC-03), §7 and Appendix A — cited at W0.
+- **Fairness sub-suite** → Harness Specification, §7 item 6 — cited at W3-10, W6-9.
+- **Independent challenge** → Harness Specification, §3.4 — cited at W6-9.
+- **Prohibited-use screen** → Harness Specification, §3.1 — cited at W0-14.
+- **Redress route** *(also: notice before use)* → Harness Specification, §3.5 — cited at W7-11.
+- **Responsible AI record** — the hub’s record of the screen answer, tier, impact-assessment dates, review outcome, open conditions, waivers and next re-review — cited at W1-11, W2-11.
+- **Responsible AI tier** → Harness Specification, §1.4 — cited at W0-14.
+- **Responsible-AI Lead** → Harness Specification, §2 — cited at §4, Appendix A.
 
 ## Appendix F — Excerpt from the machine-readable definition
 
@@ -721,7 +749,7 @@ The stage table (§3) and the stage specifications (§6) are generated from a YA
 ```yaml
 workflow:
   name: Agentic Delivery Workflow
-  version: "1.10"
+  version: "1.11"
   spine: [W0, W1, W2, W3, W4, W5, W6, W7]
   precedence:
     governance_concepts_and_artifacts: crispag
@@ -730,6 +758,12 @@ workflow:
     specification_form: sdd
     terms_of_vendor_use: vcs
     runtime_and_record_security: sec
+    responsible_ai_tier_review_and_requirements: >-
+      the organization's responsible AI standard
+      (stated inline where a stage checks it)
+    impact_assessment_artifact: >-
+      crispag (its depth per tier is set by
+      the responsible AI standard)
     binding: this workflow
     rule: >-
       a conflict is resolved by editing the
