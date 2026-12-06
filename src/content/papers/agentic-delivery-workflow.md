@@ -147,7 +147,7 @@ Figure 1 shows the eight stages and the order in which they run; the table below
 | **W4 Harness binding** | Harness Gate 2 (harness implementation review) | Harness binding package — HRN-01 permission rules; HRN-02 preflight; HRN-03 pre-tool guards; full list in §6 | Harness Engineer | AI Security Reviewer (Gate 2) | W1 (H8, H9) |
 | **W5 Build under harness** | None — the HRN-05 claim auditor gates every turn | Code; tests; evidence ledgers; full list in §6 | Product engineering | None — evidence is the gate | W3 |
 | **W6 Evaluation and red team** | Harness Gate 3 (evaluation and red team); H14 claims move from specified to demonstrated | Evaluation results on holdout; adversarial and red-team findings in the ledger; judge κ record; full list in §6 | Eval Owner; AI Security Reviewer (red team) | AI Risk Officer (Gate 3); AI Governance Board additionally for Annex III agents | W5 |
-| **W7 Deploy and monitor** | Harness Gate 4 (deployment and continuous monitoring) | Canary rollout; runbook and on-call live; Harness §5 metrics live; full list in §6 | Harness Engineer (deployment); AI Product Owner (business outcome) | AI Governance Board (Gate 4); Business Line Owner (accepts the business outcome) | Change gate on drift, standards change or request |
+| **W7 Deploy and monitor** | Harness Gate 4 (deployment and continuous monitoring) | Canary rollout; runbook and on-call live; Harness §5 metrics live; full list in §6 | Harness Engineer (deployment); AI Product Owner (business outcome) | AI Governance Board (Gate 4); Business Owner (accepts the business outcome) | Change gate on drift, standards change or request |
 
 **Parallelism.** Once the hub is approved at W1, stages W2 and W3 may run in parallel; W4 requires both. Everything else is sequential.
 
@@ -155,13 +155,13 @@ Figure 1 shows the eight stages and the order in which they run; the table below
 
 ## 4. Roles — one RACI, eleven roles
 
-The Harness Specification names seven roles; the Standard names seven role types. Five coincide; two exist only in the Standard (Architect, Eval Owner); one exists only in the Harness Specification — the Business Line Owner, the line's outcome owner, not to be confused with the **Business-line Technology Lead**, the line's technology leader, who may hold the Eval Owner role. The workflow uses one vocabulary of eleven roles: those nine, plus **Legal** (required by CRISP-AG §5.1.1, which sets a Legal review level on every DAS classification) and the **Vendor Control Owner** (required by the Vendor Control Specification §6, under which the role owns the vendor registers, the Vendor Service Profiles and the budgets). The mapping is recorded so that either source document can still be read.
+The Harness Specification names seven roles; the Standard names seven role types. Five coincide; two exist only in the Standard (Architect, Eval Owner); one exists only in the Harness Specification — the Business Owner, the line's outcome owner, not to be confused with the **Business-line Technology Lead**, the line's technology leader, who may hold the Eval Owner role. The workflow uses one vocabulary of eleven roles: those nine, plus **Legal** (required by CRISP-AG §5.1.1, which sets a Legal review level on every DAS classification) and the **Vendor Control Owner** (required by the Vendor Control Specification §6, under which the role owns the vendor registers, the Vendor Service Profiles and the budgets). The mapping is recorded so that either source document can still be read.
 
 | Role | Harness Specification | Standard role type | Owns in this workflow |
 |---|---|---|---|
 | AI Governance Board (AIGB) | AI Governance Board | Model Risk / AI Governance | Gates 1 and 4; ratifies this workflow; exceptions |
 | AI Product Owner | AI Product Owner | Product owner | The hub; the intended-use statement; W0, W1 and W7 outcomes |
-| Business Line Owner | Business Line Owner | — (not previously named) | Accepts the business outcome at W7 |
+| Business Owner | Business Owner | — (not previously named) | Accepts the business outcome at W7 |
 | AI Risk Officer | AI Risk Officer | Model Risk / AI Governance | Gates 0 and 3; tier and Annex III determinations; change-gate approvals for model, prompt, judge, estimator, ordering, confidentiality and freshness |
 | Architect | — | Architect | S1 in SDD form; the Orchestration section; architecture decision records (ADRs) |
 | Eval Owner | — | Eval owner | S2; M's eval tasks; the suites; judge validation; the model half of the reader test. **Assigned per product at W0:** an accountable holder is named — any role, and it may be the Business-line Technology Lead — and a named engineer is responsible for building and running the suites, judge calibration, the holdout and harness versioning. Both are recorded in the W0 packet and the registry pre-entry; neither may be blank |
@@ -191,7 +191,7 @@ Figure 3 shows how the three source frameworks contribute to a single document s
 
 Each stage below states what it closes, its inputs and outputs, what the agent does, who is responsible, who approves, the exit checklist with an evidence ID per item, and the return path on failure. A stage exits when every item is answered *yes* or carries a logged exception. These specifications are generated from the workflow's YAML definition (an excerpt is in Appendix F).
 
-After each specification, a short **worked example** shows how the Portfolio Orchestration Engine (POE) meets that gate and what a team would still need to supply. POE is the illustrative product used throughout the PRD Standard [2]: an engine that assembles the portfolio state of a commercial real estate occupier from lease abstracts and operational feeds, and never recommends or acts.
+After each specification, a short **worked example** shows how the Portfolio Coordination Engine (PCE) meets that gate and what a team would still need to supply. PCE is the illustrative product used throughout the PRD Standard [2]: an engine that assembles the portfolio state of a commercial real estate occupier from lease abstracts and operational feeds, and never recommends or acts.
 
 ### `W0` — Intake and classify
 
@@ -223,7 +223,7 @@ After each specification, a short **worked example** shows how the Portfolio Orc
 
 **Return path on failure:** none — W0 is the entry stage.
 
-> **Worked example — POE at Gate 0.** POE's source specification supplies the intent, the regulatory frame and the EU AI Act Art. 6(3) position; its H0 carries a drafted worksheet (Full on T3 and T4) and the H9 categories. To pass Gate 0, a team would still need a signed Gate 0 record, a NIST GAI review that goes beyond a by-reference mapping, and a named sponsor.
+> **Worked example — PCE at Gate 0.** PCE's source specification supplies the intent, the regulatory frame and the EU AI Act Art. 6(3) position; its H0 carries a drafted worksheet (Full on T3 and T4) and the H9 categories. To pass Gate 0, a team would still need a signed Gate 0 record, a NIST GAI review that goes beyond a by-reference mapping, and a named sponsor.
 
 ### `W1` — Hub
 
@@ -252,7 +252,7 @@ After each specification, a short **worked example** shows how the Portfolio Orc
 
 **Return path on failure:** W0, if hub content changes the tier or the worksheet answers.
 
-> **Worked example — POE at the completeness test.** POE's hub has every section present; the product-management additions (press release, personas, classification, release criteria, window) are tagged drafts, tracked as gap-closure items. Running the completeness test is the next step.
+> **Worked example — PCE at the completeness test.** PCE's hub has every section present; the product-management additions (press release, personas, classification, release criteria, window) are tagged drafts, tracked as gap-closure items. Running the completeness test is the next step.
 
 ### `W2` — SDD specification
 
@@ -281,7 +281,7 @@ After each specification, a short **worked example** shows how the Portfolio Orc
 
 **Return path on failure:** W1, via a spec delta, if a contract or ADR contradicts a hub boundary or invariant.
 
-> **Worked example — POE at Gate 1.** This is POE's strongest stage. Its contracts, schemas, protocol, staleness and termination rules, and governance chapter are already in SDD form and become S1, S3 and S4 directly. The Orchestration section is satisfied by a deterministic builder, with a supervisor only for the query assistant. The enforcing share is 85%, with three prompt-only clauses, all backstopped. Still needed before Gate 1: verified OWASP Agentic Top 10 labels, MITRE ATLAS technique IDs, and a jurisdiction row per geography.
+> **Worked example — PCE at Gate 1.** This is PCE's strongest stage. Its contracts, schemas, protocol, staleness and termination rules, and governance chapter are already in SDD form and become S1, S3 and S4 directly. The Orchestration section is satisfied by a deterministic builder, with a supervisor only for the query assistant. The enforcing share is 85%, with three prompt-only clauses, all backstopped. Still needed before Gate 1: verified OWASP Agentic Top 10 labels, MITRE ATLAS technique IDs, and a jurisdiction row per geography.
 
 ### `W3` — Evaluation specification and machine-readable spec
 
@@ -309,7 +309,7 @@ After each specification, a short **worked example** shows how the Portfolio Orc
 
 **Return path on failure:** W1 or W2 for each wrong reader-test answer — the defect is in the document, not the reader.
 
-> **Worked example — POE at the reader test.** S2 is drafted from POE's six evaluation requirements and its drift specification; the capability suite, pass<sup>k</sup> statement, holdout and cost tracking are drafts. M is generated in the set: eight capability specs, a worked delta, and a 149-row traceability file. Running the reader test is the next step.
+> **Worked example — PCE at the reader test.** S2 is drafted from PCE's six evaluation requirements and its drift specification; the capability suite, pass<sup>k</sup> statement, holdout and cost tracking are drafts. M is generated in the set: eight capability specs, a worked delta, and a 149-row traceability file. Running the reader test is the next step.
 
 ### `W4` — Harness binding
 
@@ -340,7 +340,7 @@ After each specification, a short **worked example** shows how the Portfolio Orc
 
 **Return path on failure:** W1 (H8, H9), via a spec delta, if a needed permission contradicts a boundary.
 
-> **Worked example — POE at Gate 2.** The binding compiles cleanly. POE's six PROHIBITED DAS rows — recommend, act, communicate, cross tenants, score persons, self-modify — become HRN-01 deny rules citing the invariants they enforce. The HITL-REQUIRED rows (assemble, draft) run under HRN-04. The one AGENT-DIRECTED row (answer a query) is read-only and sampled, and needs its Harness §7 check recorded. POE's audit requirements already satisfy HRN-06's shape. Because POE targets a Databricks estate, W4 also needs the Databricks column (Appendix B) and an agent identity per agent.
+> **Worked example — PCE at Gate 2.** The binding compiles cleanly. PCE's six PROHIBITED DAS rows — recommend, act, communicate, cross tenants, score persons, self-modify — become HRN-01 deny rules citing the invariants they enforce. The HITL-REQUIRED rows (assemble, draft) run under HRN-04. The one AGENT-DIRECTED row (answer a query) is read-only and sampled, and needs its Harness §7 check recorded. PCE's audit requirements already satisfy HRN-06's shape. Because PCE targets a Databricks estate, W4 also needs the Databricks column (Appendix B) and an agent identity per agent.
 
 ### `W5` — Build under harness
 
@@ -366,7 +366,7 @@ After each specification, a short **worked example** shows how the Portfolio Orc
 
 **Return path on failure:** W3 for missing eval tasks; W2 for contract changes — both via delta.
 
-> **Worked example — POE at the build.** The build team's first coverage report is POE's own defined next-release trigger, and it is exactly exit check W5-5.
+> **Worked example — PCE at the build.** The build team's first coverage report is PCE's own defined next-release trigger, and it is exactly exit check W5-5.
 
 ### `W6` — Evaluation and red team
 
@@ -393,7 +393,7 @@ After each specification, a short **worked example** shows how the Portfolio Orc
 
 **Return path on failure:** W5 for failures; W2 or W3 for specification defects — via delta.
 
-> **Worked example — POE at Gate 3.** POE's golden set of at least 150 scenarios and its ground-truth expert panel must exist before Gate 3; until they do, every H14 claim stays *specified*. Its adversarial boundary suite is already defined and is the first thing to run.
+> **Worked example — PCE at Gate 3.** PCE's golden set of at least 150 scenarios and its ground-truth expert panel must exist before Gate 3; until they do, every H14 claim stays *specified*. Its adversarial boundary suite is already defined and is the first thing to run.
 
 ### `W7` — Deploy and monitor
 
@@ -405,7 +405,7 @@ After each specification, a short **worked example** shows how the Portfolio Orc
 
 **The agent:** assembles the deployment checklist and dashboards from S5; monitors drift and opens deltas.
 
-**Responsible:** Harness Engineer (deployment); AI Product Owner (business outcome). **Approves:** AI Governance Board (Gate 4); Business Line Owner (accepts the business outcome).
+**Responsible:** Harness Engineer (deployment); AI Product Owner (business outcome). **Approves:** AI Governance Board (Gate 4); Business Owner (accepts the business outcome).
 
 | # | Exit check | Evidence |
 |---|---|---|
@@ -422,7 +422,7 @@ After each specification, a short **worked example** shows how the Portfolio Orc
 
 **Return path on failure:** the change gate, on drift, a standards change or a request.
 
-> **Worked example — POE at Gate 4.** POE's runbook (S5.4) is drafted, and its four runbook procedures supply the halt switches. Before Gate 4, each Harness §5 metric needs a named owner.
+> **Worked example — PCE at Gate 4.** PCE's runbook (S5.4) is drafted, and its four runbook procedures supply the halt switches. Before Gate 4, each Harness §5 metric needs a named owner.
 
 ## 7. Harness binding — the PRD compiles into controls
 
@@ -521,7 +521,7 @@ Binding seven documents exposes places where they disagree. The register below r
 | 1 | Harness Gates 0–4; SDD chapter gates; the Standard's named gates | Three gate numberings | W0–W7 is the spine; each stage records the named gate it closes | One numbering an agent can follow; nothing lost |
 | 2 | Harness roles; Standard role types | Two vocabularies, partial overlap | One RACI with a mapping table (§4) | One vocabulary |
 | 3 | Standard; SDD | Whether a product's SDD specification is a separate document | Spokes S1, S3 and S4 are written in SDD's four-layer form; there is no separate SDD document per product | The only version an agent can produce from one template |
-| 4 | Standard T4; Harness §7 | T4 fires on reliance on a boundary; Harness §7 applies to Annex III systems | T4 → Full form and adversarial boundary suites; Harness §7 only on an Annex III determination at W0 | POE: Full without Harness §7 |
+| 4 | Standard T4; Harness §7 | T4 fires on reliance on a boundary; Harness §7 applies to Annex III systems | T4 → Full form and adversarial boundary suites; Harness §7 only on an Annex III determination at W0 | PCE: Full without Harness §7 |
 | 5 | Harness §3.3, "missing controls block deployment"; Standard proportionality | Whether Lite may omit controls | All controls present in Lite; depth and ownership adjust | Both rules kept true |
 | 6 | Standard H14; Harness HRN-05 | When "demonstrated" is earned | At W6 with a run ID; W5 evidence is a precondition; SEC control states likewise move to demonstrated only at W6 with a run ID (W6-8) | The gate, not the engineer, changes the state |
 | 9 | Harness §2 model card and §3.1 impact assessment; Standard registry entry and H0 | Where the per-agent record lives | Hub H0 plus the registry entry serve as the model card; the ISO/IEC 42005 impact assessment is S4.4 | One statement, one place |
@@ -551,7 +551,7 @@ Binding seven documents exposes places where they disagree. The register below r
 
 - **Vendor-configured agents have a weaker harness.** For agents configured inside Microsoft Copilot Studio or Microsoft 365 Copilot, several controls can only be met partially, by alert, or not at all (Appendix B). The coverage grades therefore cap autonomy: a Copilot Studio agent with write tools is limited to HITL-REQUIRED because there is no argument-level guard (HRN-03), and every Microsoft 365 Copilot agent is limited to HITL-REQUIRED until an automated spend disconnect is wired and evidenced (HRN-12).
 - **A pending exit check.** From Phase 2 of the vendor-control rollout, the Harness Specification v1.3 fails Gate 0 on a registry pre-entry that has no budget ceiling, cap owner or named enforcing layer. It also requires the DAS draft to name a Finance or Procurement approver (the Vendor Control Owner where no such function is seated) for every position that consumes metered vendor capacity. A matching W0 exit check for this is not yet part of the workflow; W0-13 covers the service register and Vendor Service Profile only, and adopters may add the check at W0.
-- **Worked examples are specifications, not results.** The POE notes in §6 and the assembling agent in §9 show how a product meets each gate on paper. Under the workflow's own evidence rule (§10), nothing about either is *demonstrated* until W6 runs on built code.
+- **Worked examples are specifications, not results.** The PCE notes in §6 and the assembling agent in §9 show how a product meets each gate on paper. Under the workflow's own evidence rule (§10), nothing about either is *demonstrated* until W6 runs on built code.
 
 ### 12.3 Change control for the workflow itself
 
@@ -603,7 +603,7 @@ A = approves the gate · R = responsible for the artifact · C = consulted · �
 |---|---|---|---|---|---|---|---|---|
 | AI Governance Board | C | C | A | — | C | — | A (Annex III) | A |
 | AI Product Owner | R | R/A | C | C | C | C | C | R |
-| Business Line Owner | C | C | — | — | — | — | — | A |
+| Business Owner | C | C | — | — | — | — | — | A |
 | AI Risk Officer | A | A | R (S4) | C | C | — | A | C |
 | Architect | C | C | R | C | C | C | C | C |
 | Eval Owner | C | A | C | R/A | C | C | R | C |
@@ -681,11 +681,11 @@ Terms owned by this paper are defined here. Terms owned by another paper in the 
 
 ### Terms owned by this paper
 
-- **Business Line Owner** (§4) — the line's outcome owner; accepts the business outcome at W7 (a Harness Specification role).
-- **Business-line Technology Lead** (§4) — a business line's technology leader; distinct from the Business Line Owner; may hold the Eval Owner role.
+- **Business Owner** (§4) — the line's outcome owner; accepts the business outcome at W7 (a Harness Specification role).
+- **Business-line Technology Lead** (§4) — a business line's technology leader; distinct from the Business Owner; may hold the Eval Owner role.
 - **Change gate** (§8) — trigger → spec delta → suites pass → owners approve → archive → worksheet re-run; product-level change control. A vendor-initiated change enters as the change class "vendor change absorbed" (STD S6.2; SDD CHG-05).
 - **Precedence of documents** (§2.2) — CRISP-AG owns governance concepts and artifacts; the Standard owns the content and structure of the set; SDD owns specification form; the Harness Specification owns controls and runtime; the Vendor Control Specification owns the terms of vendor use; the Security Specification owns runtime and record security controls; the workflow binds them. A conflict is resolved by editing the non-owning document to cite the owner.
-- **Roles** (§4; eleven in all) — AI Governance Board; AI Product Owner; Business Line Owner; AI Risk Officer; Architect; Eval Owner; AI Security Reviewer; Data Protection Officer; Harness Engineer; Legal; Vendor Control Owner (duties defined in VCS §6).
+- **Roles** (§4; eleven in all) — AI Governance Board; AI Product Owner; Business Owner; AI Risk Officer; Architect; Eval Owner; AI Security Reviewer; Data Protection Officer; Harness Engineer; Legal; Vendor Control Owner (duties defined in VCS §6).
 - **Stages W0–W7** (§3) — intake and classify; hub; SDD specification; evaluation specification and M; harness binding; build under harness; evaluation and red team; deploy and monitor.
 - **W0 packet** (W0) — the intake bundle carrying the W0 outputs, the decision log, the exception log and the scored exit checklist, including a Vendor Service Profile reference and a register row for every vendor dependency. The AI Product Owner brings it to Gate 0, and it becomes the source specification for W1.
 

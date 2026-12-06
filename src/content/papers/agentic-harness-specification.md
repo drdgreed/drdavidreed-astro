@@ -129,12 +129,12 @@ Required roles:
 - **Legal** — is consulted on every delegation-authority classification at Gate 0; approves PROHIBITED and HUMAN-ONLY rows that rest on regulatory or contractual exposure (CRISP-AG §5.1.1; Workflow §4).
 - **AI Security Reviewer** — applies the OWASP LLM Top 10 2026, the OWASP Top 10 for Agentic Applications 2026 ([10], [60]; mapping in §6.1) and MITRE ATLAS [21] threat models before launch.
 - **Data Protection Officer** — signs off on the DPIA and TIA for personal-data flows (GDPR/UK GDPR, CCPA/CPRA, PIPEDA, LGPD, PDPA — selected for the many jurisdictions a multinational operates in).
-- **Business Line Owner** — is accountable for the business outcomes of the line the agent serves.
+- **Business Owner** — is accountable for the business outcomes of the line the agent serves.
 - **Architect** — owns the orchestration pattern and the architecture record reviewed at Gate 1 (Workflow §4).
 - **Eval Owner** — owns the task and adversarial eval suites and their thresholds at Gate 3 (Workflow §4).
 - **Vendor Control Owner** — owns the Approved AI Service Register, the Vendor Service Profiles and the Vendor Change Register per VCS §4 (VC-03, VC-04, VC-05) and VCS §6; partners with Legal on the contract clause checklist (VCS VC-09) and with Finance on budgets and showback (HRN-12). The role sits in the Procurement or third-party risk function and is accountable for the vendor gate checks of §3.1 and §3.2.
 
-The Agentic Delivery Workflow’s §4 and Appendix A carry the authoritative RACI for these roles and the AIGB — eleven in all. The Business-line Technology Lead, a business line’s technology leader, is distinct from the Business Line Owner.
+The Agentic Delivery Workflow’s §4 and Appendix A carry the authoritative RACI for these roles and the AIGB — eleven in all. The Business-line Technology Lead, a business line’s technology leader, is distinct from the Business Owner.
 
 Every production agent has a named human in each role. The RACI is captured in the product’s hub **H0** (Agentic PRD Standard) and the registry record (CRISP-AG §5.5 AIR); the model card is a rendering of these records, not a separate source (Workflow conflict 9).
 
