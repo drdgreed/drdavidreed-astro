@@ -77,6 +77,18 @@ export const portfolioItems: PortfolioItem[] = [
     note: { text: 'Read the harness engineering white paper →', link: '/harness-engineering/' },
   },
   {
+    id: 'independent-agentic-prd',
+    title: '© Agentic PRD: An Agent That Drafts, a Recorder That Decides Nothing',
+    description:
+      'Before an AI agent is trusted with real work, someone has to write down who owns it, what it must never do, how anyone will know it is right, and who said yes. This repository turns that into tooling. The Assembler drafts a full requirements set from ten plain interview questions or an existing document, and tags every statement to its source or marks it as a draft. The Registrar has no AI model at all; it records only a named person\'s decision, in a hash-chained store. Nine automated gates and a fifteen-question reader test stand between a draft and approval.',
+    fullDescription:
+      'An end-to-end governance system for agentic AI, kept in one version-controlled repository with checks on every change. The Agentic PRD Standard defines the document set an agentic system needs: a hub, seven evidence spokes and a generated machine-readable spec. The Agentic Delivery Workflow sets eight stages, W0 to W7, as code: the readable document is generated from a YAML source, and CI rejects hand edits. A concordance gives each of 130 terms exactly one owning document and generates every glossary from it. Two agents apply the Standard with a deliberate split of authority. The Assembler drafts and never decides, invents or merges, and it treats instructions found inside a source document as evidence rather than commands. The Registrar contains no model: it appends decisions verbatim on an entitled person\'s instruction, with replay protection and a verify command that detects tampering. Nine gates, seven of them blocking, check every set for untagged statements, invented identifiers, dead links, claim language and boundaries without a negative test. Three worked document sets are included, among them the two agents documented to their own Standard. PRD Studio and PRD Builder are desktop apps over the agents, with a zero-cost rehearsal mode. The suites run on every push: 988 Assembler checks, 47 Registrar checks, 551 sidecar tests and 1,309 interface unit tests. This is a public showcase copy set in commercial real estate, with employer, colleague and system names replaced and the original logo and screenshots omitted.',
+    category: 'independent',
+    tags: ['Agentic AI', 'AI Governance', 'Specification-Driven Design', 'Python', 'Electron', 'React'],
+    link: 'https://github.com/drdgreed/agentic-prd-showcase',
+    metrics: '2 Agents · 9 Gates · 988 Assembler Checks',
+  },
+  {
     id: 'github-1',
     title: '© PACCA: Healthcare Prior Authorization AI Platform',
     description:
