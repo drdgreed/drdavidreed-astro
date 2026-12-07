@@ -40,6 +40,55 @@ export const portfolioItems: PortfolioItem[] = [
     metrics: 'AI Proposes · Validator Decides · Human Approves',
   },
   {
+    id: 'independent-skill-analyzer',
+    title: '© Skill Analyzer: Quality Control for the AI Skills Your People Write',
+    description:
+      'Once staff start writing their own Claude skills, someone has to answer three questions about each one: does it work, what does it cost, and did the latest fix make it worse? Skill Analyzer scores a skill against a source-cited review rubric, measures it in real test runs, ranks fixes, drafts only the ones a person picks, and accepts a revision only when statistical tests detect no regression. It recommends a cheaper model only when quality holds and the run costs at least 10% less. A person approves every change; the tool never edits the original skill.',
+    fullDescription:
+      'Skill Analyzer is a command-line quality pipeline for Claude Agent Skills. It ingests a skill, characterizes what it does, and scores it against a skill-review rubric whose every item cites its primary source. Mechanical checks are free; judgment items are scored by a model that must quote the skill, a script drops any score whose quote cannot be found, and model scores stay advisory until a person confirms them. Only measured evidence can earn top marks. It then measures the skill in real test runs under a spend cap, separating capability checks (what the skill is for) from invariants (rules it must never break), so a pass rate on easy invariants cannot inflate the headline. Recommendations are ranked by the rubric\'s own formula, and nothing is rewritten unless a person selects it. A drafted revision is run side by side with the original and accepted only if a stratified permutation test and Holm-corrected Fisher tests detect no regression; the result is reported as "no regression detected in N runs", never "proven equivalent". A model-tier sweep recommends a cheaper model only when it holds quality and costs at least 10% less per run. A catalog of 24 hidden-instruction techniques, drawn from OWASP and published prompt-injection research, can be added as harmless canary tests. Every run also produces a plain-language check-up for the skill\'s non-technical author. Limits are stated, not hidden: the rubric\'s bands are its author\'s judgment (triage, not measurement), and the hardened container boundary has not yet been proven on a target machine. In the private repository its ingestion checks also ran against 13 real workplace skills; this public copy omits them and runs its test suite on 10 invented skills.',
+    category: 'independent',
+    tags: ['Python', 'Claude Code', 'Agent Skills', 'Evaluation', 'Statistics', 'AI Governance'],
+    link: 'https://github.com/drdgreed/skill-analyzer-showcase',
+    metrics: 'Score · Measure · Verify · Human Approves',
+  },
+  {
+    id: 'independent-governance-frameworks',
+    title: '© Agentic AI Governance in Practice: The Full Series, Published Through Its Own Gate',
+    description:
+      'The seven-part governance series as one public repository: CRISP-AG, the PRD Standard, Specification-Driven Design, the Harness, Security and Vendor Control specifications, and the Delivery Workflow that ties them together. Publishing it is held to the series\' own rule, that only a mechanism able to refuse may guard an irreversible step. A publication gate refuses any file that carries identifying content or a reference a reader cannot follow inside the repository, and CI runs it on every change.',
+    fullDescription:
+      'This repository holds all seven papers of the Agentic AI Governance in Practice series, about 182,000 words, so the series can be read, cited and checked in one place. CRISP-AG decides what an agent may do and who approves it. The PRD Standard and the Specification-Driven Design method govern how requirements and specifications are written. The Harness, Security and Vendor Control specifications set the controls an agent runs under. The Delivery Workflow carries a request through gated stages to monitored production. Each paper defines its own requirement identifiers and the others cite them, and every cross-reference resolves inside the repository. The series rests on one rule: a mechanism enforces when it can refuse, and prompt text must never be the only thing between a hazard and an outcome. The repository applies that rule to its own publishing, because judging by eye that a document is safe to release is a guiding mechanism and publication cannot be undone. A publication gate with 9 rule classes refuses identifying content (organization, system and role names, document markings, reviewer notes) and any identifier that points into a companion document that is not published. A second check fails any numeric citation that does not resolve to its paper\'s bibliography; all 452 citations resolve. CI runs both on every change, and the tests plant content the gate must refuse. Planting bad content is also how two of the checks were caught passing without examining anything; both now fail on planted content. In this copy the gate\'s identifying-content lists are placeholders, while the real lists are kept privately. The same papers appear in the series at the top of this page.',
+    category: 'independent',
+    tags: ['AI Governance', 'Specification-Driven Design', 'Agentic AI', 'Python', 'CI'],
+    link: 'https://github.com/drdgreed/agentic-governance-frameworks',
+    metrics: '7 Papers · 9-Rule Publication Gate · 452 Citations Resolve',
+  },
+  {
+    id: 'independent-claude-harness',
+    title: '© Claude Code Harness: Guardrails Graded by Three Vendors\' Models',
+    description:
+      'Whether an AI coding agent\'s "done" can be trusted depends on the engineering around it. This harness wraps Claude Code in six hooks, among them a completion gate where a separate model checks every "done" claim against the actual command output and blocks the turn when the evidence is missing. It adds a permission model, 16 skills that load only when their trigger fires, and lessons loaded at every session start. To test it, models from three vendors scored the live harness on an eight-dimension evidence rubric, and every disagreement was settled by re-running the check.',
+    fullDescription:
+      'This is a curated public export of the harness that runs Claude Code across its author\'s machines. It is built on one thesis: an AI coding agent is only as reliable as the guardrails and context discipline around it. Six hooks turn rules into mechanisms. A session-start gate loads the lessons file. A guard refuses destructive git commands on uncommitted work. A completion gate has a separate, cheaper model grade every "done" claim against raw tool output and block the turn when the evidence is missing. Metrics and failure logs record every session. Sixteen skills cover recurring work, among them spec orchestration with a deterministic preflight and its own pass-and-fail fixtures, model triage, loop design and memory audit. Consequential changes stay human-gated by design. To test the harness, the author wrote the Harness Scorecard, an eight-dimension rubric in which every score must quote its anchor and every claim must cite a file. Claude, ChatGPT and Kimi K3 each graded the live harness. Two independently arrived at the same 8.75 code-quality rollup, and every disagreement was settled by re-running the check against the repository. One evaluator scored against rubric text it had invented, and that failure became the rubric\'s version 1.1 integrity rule. A later run on the live machine under version 1.1 gave verification discipline a 10, on a log of claims blocked after the gate\'s latest fix. It also named the remaining gaps plainly: unvalidated model-routing economics, and a correction rate that rose rather than fell. This export omits personal skills, private loop wiring and live ledgers; the evaluations graded the live harness, not this copy.',
+    category: 'independent',
+    tags: ['Claude Code', 'Harness Engineering', 'Hooks', 'Evaluation', 'Agentic AI', 'AI Governance'],
+    link: 'https://github.com/drdgreed/claude-harness-public',
+    metrics: '6 Hooks · 16 Skills · Graded by 3 Vendors\' Models',
+    note: { text: 'Read the harness engineering white paper →', link: '/harness-engineering/' },
+  },
+  {
+    id: 'independent-agentic-prd',
+    title: '© Agentic PRD: An Agent That Drafts, a Recorder That Decides Nothing',
+    description:
+      'Before an AI agent is trusted with real work, someone has to write down who owns it, what it must never do, how anyone will know it is right, and who said yes. This repository turns that into tooling. The Assembler drafts a full requirements set from ten plain interview questions or an existing document, and tags every statement to its source or marks it as a draft. The Registrar has no AI model at all; it records only a named person\'s decision, in a hash-chained store. Nine automated gates and a fifteen-question reader test stand between a draft and approval.',
+    fullDescription:
+      'An end-to-end governance system for agentic AI, kept in one version-controlled repository with checks on every change. The Agentic PRD Standard defines the document set an agentic system needs: a hub, seven evidence spokes and a generated machine-readable spec. The Agentic Delivery Workflow sets eight stages, W0 to W7, as code: the readable document is generated from a YAML source, and CI rejects hand edits. A concordance gives each of 130 terms exactly one owning document and generates every glossary from it. Two agents apply the Standard with a deliberate split of authority. The Assembler drafts and never decides, invents or merges, and it treats instructions found inside a source document as evidence rather than commands. The Registrar contains no model: it appends decisions verbatim on an entitled person\'s instruction, with replay protection and a verify command that detects tampering. Nine gates, seven of them blocking, check every set for untagged statements, invented identifiers, dead links, claim language and boundaries without a negative test. Three worked document sets are included, among them the two agents documented to their own Standard. PRD Studio and PRD Builder are desktop apps over the agents, with a zero-cost rehearsal mode. The suites run on every push: 988 Assembler checks, 47 Registrar checks, 551 sidecar tests and 1,309 interface unit tests. This is a public showcase copy set in commercial real estate, with employer, colleague and system names replaced and the original logo and screenshots omitted.',
+    category: 'independent',
+    tags: ['Agentic AI', 'AI Governance', 'Specification-Driven Design', 'Python', 'Electron', 'React'],
+    link: 'https://github.com/drdgreed/agentic-prd-showcase',
+    metrics: '2 Agents · 9 Gates · 988 Assembler Checks',
+  },
+  {
     id: 'github-1',
     title: '© PACCA: Healthcare Prior Authorization AI Platform',
     description:
